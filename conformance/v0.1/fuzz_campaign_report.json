@@ -1,0 +1,26 @@
+{
+  "closure_id": "PHASE1-CLOSURE-03-JCS-FUZZ-REPORT",
+  "fuzz_500k": {
+    "budget": 500000,
+    "elapsed_ms": 3840,
+    "accepted_lenient": 216623,
+    "accepted_wire": 179919,
+    "accepted_ndjson": 180440,
+    "invariant_failures": 0
+  },
+  "differential_samples_evaluated": 1518,
+  "differential_mismatch_count": 0,
+  "differential_mismatches": [],
+  "findings_discovered_and_pinned": [
+    {
+      "finding_id": "FUZZ-JCS-001",
+      "summary": "Un-specified container nesting depth limit caused differential between Rust (64, plus empty-array off-by-one at depth 65) and Clean-Room Python (512).",
+      "spec_resolution": "Added normative SPEC-JCS-011 defining maximum container nesting depth = 64 inclusive of empty containers.",
+      "pinned_vectors": [
+        "pos-03-max-depth-64-boundary",
+        "neg-jcs-18-fuzz-max-depth-65",
+        "neg-jcs-19-fuzz-empty-array-depth-65"
+      ]
+    }
+  ]
+}

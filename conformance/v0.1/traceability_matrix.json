@@ -1,0 +1,181 @@
+{
+  "all_requirements_covered": true,
+  "requirement_count": 30,
+  "requirements": {
+    "SPEC-JCS-001": [
+      "pos-01-nominal-run",
+      "neg-jcs-01-utf8-bom",
+      "neg-jcs-02-invalid-utf8",
+      "neg-jcs-03-lone-surrogate"
+    ],
+    "SPEC-JCS-002": [
+      "pos-01-nominal-run",
+      "neg-jcs-04-float-decimal"
+    ],
+    "SPEC-JCS-003": [
+      "pos-01-nominal-run",
+      "neg-jcs-04-float-decimal",
+      "neg-jcs-05-exponent-number",
+      "neg-jcs-06-negative-zero",
+      "neg-jcs-07-leading-zero"
+    ],
+    "SPEC-JCS-004": [
+      "pos-01-nominal-run",
+      "neg-jcs-08-int-above-max-safe",
+      "neg-jcs-09-int-below-min-safe"
+    ],
+    "SPEC-JCS-005": [
+      "pos-01-nominal-run",
+      "neg-jcs-10-non-nfc-string",
+      "neg-jcs-11-non-nfc-key"
+    ],
+    "SPEC-JCS-006": [
+      "pos-01-nominal-run",
+      "neg-jcs-12-duplicate-key-literal",
+      "neg-jcs-13-duplicate-key-escaped"
+    ],
+    "SPEC-JCS-007": [
+      "pos-01-nominal-run",
+      "neg-jcs-14-wrong-utf16-key-order"
+    ],
+    "SPEC-JCS-008": [
+      "pos-01-nominal-run",
+      "neg-jcs-15-noncanonical-escape"
+    ],
+    "SPEC-JCS-009": [
+      "pos-01-nominal-run",
+      "neg-jcs-16-extraneous-whitespace"
+    ],
+    "SPEC-JCS-010": [
+      "pos-01-nominal-run",
+      "neg-jcs-14-wrong-utf16-key-order",
+      "neg-jcs-15-noncanonical-escape",
+      "neg-jcs-16-extraneous-whitespace",
+      "neg-jcs-17-crlf-ndjson"
+    ],
+    "SPEC-JCS-011": [
+      "pos-03-max-depth-64-boundary",
+      "neg-jcs-18-fuzz-max-depth-65",
+      "neg-jcs-19-fuzz-empty-array-depth-65"
+    ],
+    "SPEC-SIG-001": [
+      "pos-01-nominal-run",
+      "neg-schema-02-uppercase-hex"
+    ],
+    "SPEC-SIG-002": [
+      "pos-01-nominal-run",
+      "neg-sig-03-forged-event-signature",
+      "neg-sig-04-noncanonical-s-malleable",
+      "neg-sig-05-small-order-pubkey"
+    ],
+    "SPEC-SIG-003": [
+      "pos-01-nominal-run",
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-schema-03-duplicate-pubkey-across-domains",
+      "neg-schema-04-unsealed-recovery-verifier-key",
+      "neg-sig-02-key-domain-mismatch"
+    ],
+    "SPEC-SIG-004": [
+      "pos-01-nominal-run",
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-sig-01-wrong-domain-for-event-type"
+    ],
+    "SPEC-CHAIN-001": [
+      "pos-01-nominal-run",
+      "neg-schema-01-unknown-field"
+    ],
+    "SPEC-CHAIN-002": [
+      "pos-01-nominal-run",
+      "neg-chain-01-empty-events",
+      "neg-chain-02-nonzero-start-seq",
+      "neg-chain-03-sequence-gap",
+      "neg-chain-04-duplicate-seq",
+      "neg-chain-08-run-id-mismatch",
+      "neg-chain-09-negative-seq"
+    ],
+    "SPEC-CHAIN-003": [
+      "pos-01-nominal-run",
+      "neg-chain-05-bad-genesis-prev-hash",
+      "neg-chain-06-broken-prev-hash-link"
+    ],
+    "SPEC-CHAIN-004": [
+      "pos-01-nominal-run",
+      "neg-chain-07-tampered-record-hash"
+    ],
+    "SPEC-CHAIN-005": [
+      "pos-01-nominal-run",
+      "neg-sig-02-key-domain-mismatch",
+      "neg-sig-03-forged-event-signature"
+    ],
+    "SPEC-CHAIN-006": [
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-schema-05-ml-verdict-clear",
+      "neg-schema-06-ml-verdict-block",
+      "neg-schema-07-non-monotonic-containment",
+      "neg-schema-08-shadow-sink-before-snapshot",
+      "neg-schema-09-recovered-without-attestation-event"
+    ],
+    "SPEC-ANCHOR-001": [
+      "pos-01-nominal-run",
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-sig-06-unauthorized-anchor-domain",
+      "neg-anchor-01-missing-anchor"
+    ],
+    "SPEC-ANCHOR-002": [
+      "pos-01-nominal-run",
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-anchor-02-tail-truncation",
+      "neg-anchor-03-unanchored-append"
+    ],
+    "SPEC-ANCHOR-003": [
+      "pos-01-nominal-run",
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-sig-06-unauthorized-anchor-domain"
+    ],
+    "SPEC-REC-001": [
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-schema-10-recovery-unknown-writes",
+      "neg-schema-11-recovery-post-taint-baseline",
+      "neg-anchor-04-attestation-wrong-head",
+      "neg-anchor-05-recovered-missing-external-attestation"
+    ],
+    "SPEC-CLI-001": [
+      "pos-01-nominal-run",
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-cli-01-missing-manifest"
+    ],
+    "SPEC-CLI-002": [
+      "pos-01-nominal-run"
+    ],
+    "SPEC-CLI-003": [
+      "pos-01-nominal-run",
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-cli-01-missing-manifest",
+      "neg-jcs-01-utf8-bom",
+      "neg-schema-01-unknown-field",
+      "neg-chain-01-empty-events",
+      "neg-chain-09-negative-seq",
+      "neg-sig-01-wrong-domain-for-event-type",
+      "neg-anchor-01-missing-anchor",
+      "neg-anchor-05-recovered-missing-external-attestation"
+    ],
+    "SPEC-CLI-004": [
+      "pos-01-nominal-run",
+      "pos-02-full-containment-shadow-and-recovery",
+      "neg-cli-01-missing-manifest",
+      "neg-jcs-01-utf8-bom",
+      "neg-jcs-02-invalid-utf8",
+      "neg-jcs-03-lone-surrogate",
+      "neg-schema-01-unknown-field",
+      "neg-schema-02-uppercase-hex",
+      "neg-chain-01-empty-events",
+      "neg-sig-01-wrong-domain-for-event-type",
+      "neg-anchor-01-missing-anchor"
+    ],
+    "SPEC-CLI-005": [
+      "pos-01-nominal-run",
+      "pos-02-full-containment-shadow-and-recovery"
+    ]
+  },
+  "spec_version": "acdcr-spec/v0.1-draft"
+}

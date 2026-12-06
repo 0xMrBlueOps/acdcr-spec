@@ -1,0 +1,714 @@
+{
+  "spec_version": "acdcr-spec/v0.1-draft",
+  "total_vectors": 54,
+  "vectors": [
+    {
+      "bundle_relpath": "bundles/pos-01-nominal-run",
+      "category": "positive",
+      "description": "Valid multi-domain run exercising safe-int boundaries, NFC strings, control escapes, UTF-16 supplementary-before-PUA key ordering, and external chain-head anchor.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-JCS-001",
+        "SPEC-JCS-002",
+        "SPEC-JCS-003",
+        "SPEC-JCS-004",
+        "SPEC-JCS-005",
+        "SPEC-JCS-006",
+        "SPEC-JCS-007",
+        "SPEC-JCS-008",
+        "SPEC-JCS-009",
+        "SPEC-JCS-010",
+        "SPEC-SIG-001",
+        "SPEC-SIG-002",
+        "SPEC-SIG-003",
+        "SPEC-SIG-004",
+        "SPEC-CHAIN-001",
+        "SPEC-CHAIN-002",
+        "SPEC-CHAIN-003",
+        "SPEC-CHAIN-004",
+        "SPEC-CHAIN-005",
+        "SPEC-ANCHOR-001",
+        "SPEC-ANCHOR-002",
+        "SPEC-ANCHOR-003",
+        "SPEC-CLI-001",
+        "SPEC-CLI-002",
+        "SPEC-CLI-003",
+        "SPEC-CLI-004",
+        "SPEC-CLI-005"
+      ],
+      "trust_store_relpath": "bundles/pos-01-nominal-run/trust_store.jcs.json",
+      "vector_id": "pos-01-nominal-run"
+    },
+    {
+      "bundle_relpath": "bundles/pos-02-full-containment-shadow-and-recovery",
+      "category": "positive",
+      "description": "Valid full lifecycle: deterministic HOLD, ML ESCALATE, deterministic BLOCK, monotonic containment, post-SNAPSHOTTED shadow-sink, and sealed independent recovery attestation.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-CHAIN-006",
+        "SPEC-REC-001",
+        "SPEC-SIG-003",
+        "SPEC-SIG-004",
+        "SPEC-ANCHOR-001",
+        "SPEC-ANCHOR-002",
+        "SPEC-ANCHOR-003",
+        "SPEC-CLI-001",
+        "SPEC-CLI-003",
+        "SPEC-CLI-004",
+        "SPEC-CLI-005"
+      ],
+      "trust_store_relpath": "bundles/pos-02-full-containment-shadow-and-recovery/trust_store.jcs.json",
+      "vector_id": "pos-02-full-containment-shadow-and-recovery"
+    },
+    {
+      "bundle_relpath": "bundles/pos-03-max-depth-64-boundary",
+      "category": "positive",
+      "description": "Fuzz-pinned positive boundary: total container nesting depth = 64 (permitted maximum).",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-JCS-011"
+      ],
+      "trust_store_relpath": "bundles/pos-03-max-depth-64-boundary/trust_store.jcs.json",
+      "vector_id": "pos-03-max-depth-64-boundary"
+    },
+    {
+      "bundle_relpath": "bundles/neg-cli-01-missing-manifest",
+      "category": "negative_cli",
+      "description": "Missing manifest.jcs.json in bundle directory.",
+      "expected_exit_code": 2,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CLI-001",
+        "SPEC-CLI-003",
+        "SPEC-CLI-004"
+      ],
+      "trust_store_relpath": "bundles/neg-cli-01-missing-manifest/trust_store.jcs.json",
+      "vector_id": "neg-cli-01-missing-manifest"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-01-utf8-bom",
+      "category": "negative_jcs",
+      "description": "UTF-8 BOM prefix on manifest.jcs.json.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-001",
+        "SPEC-CLI-003",
+        "SPEC-CLI-004"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-01-utf8-bom/trust_store.jcs.json",
+      "vector_id": "neg-jcs-01-utf8-bom"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-02-invalid-utf8",
+      "category": "negative_jcs",
+      "description": "Invalid raw UTF-8 byte sequence 0xFF inside manifest.jcs.json.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-001",
+        "SPEC-CLI-004"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-02-invalid-utf8/trust_store.jcs.json",
+      "vector_id": "neg-jcs-02-invalid-utf8"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-03-lone-surrogate",
+      "category": "negative_jcs",
+      "description": "Unpaired UTF-16 surrogate escape \\uD800 in JSON string.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-001",
+        "SPEC-CLI-004"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-03-lone-surrogate/trust_store.jcs.json",
+      "vector_id": "neg-jcs-03-lone-surrogate"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-04-float-decimal",
+      "category": "negative_jcs",
+      "description": "Floating-point number token 1.5 in event payload.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-002",
+        "SPEC-JCS-003"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-04-float-decimal/trust_store.jcs.json",
+      "vector_id": "neg-jcs-04-float-decimal"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-05-exponent-number",
+      "category": "negative_jcs",
+      "description": "Exponent numeric token 1e5 in event payload.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-003"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-05-exponent-number/trust_store.jcs.json",
+      "vector_id": "neg-jcs-05-exponent-number"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-06-negative-zero",
+      "category": "negative_jcs",
+      "description": "Negative zero token -0 in event payload.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-003"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-06-negative-zero/trust_store.jcs.json",
+      "vector_id": "neg-jcs-06-negative-zero"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-07-leading-zero",
+      "category": "negative_jcs",
+      "description": "Leading zero numeric token 01 in event payload.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-003"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-07-leading-zero/trust_store.jcs.json",
+      "vector_id": "neg-jcs-07-leading-zero"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-08-int-above-max-safe",
+      "category": "negative_jcs",
+      "description": "Integer 9007199254740992 exceeding MAX_SAFE_INT (2^53 - 1).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-004"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-08-int-above-max-safe/trust_store.jcs.json",
+      "vector_id": "neg-jcs-08-int-above-max-safe"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-09-int-below-min-safe",
+      "category": "negative_jcs",
+      "description": "Integer -9007199254740992 below MIN_SAFE_INT (-(2^53 - 1)).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-004"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-09-int-below-min-safe/trust_store.jcs.json",
+      "vector_id": "neg-jcs-09-int-below-min-safe"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-10-non-nfc-string",
+      "category": "negative_jcs",
+      "description": "Decomposed NFD string value ('cafe' + U+0301) instead of precomposed NFC.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-005"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-10-non-nfc-string/trust_store.jcs.json",
+      "vector_id": "neg-jcs-10-non-nfc-string"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-11-non-nfc-key",
+      "category": "negative_jcs",
+      "description": "Decomposed NFD JSON object member key.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-005"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-11-non-nfc-key/trust_store.jcs.json",
+      "vector_id": "neg-jcs-11-non-nfc-key"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-12-duplicate-key-literal",
+      "category": "negative_jcs",
+      "description": "Duplicate literal object member key in JSON object.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-006"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-12-duplicate-key-literal/trust_store.jcs.json",
+      "vector_id": "neg-jcs-12-duplicate-key-literal"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-13-duplicate-key-escaped",
+      "category": "negative_jcs",
+      "description": "Duplicate object member key disguised via \\u0062 Unicode escape.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-006"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-13-duplicate-key-escaped/trust_store.jcs.json",
+      "vector_id": "neg-jcs-13-duplicate-key-escaped"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-14-wrong-utf16-key-order",
+      "category": "negative_jcs",
+      "description": "Object keys sorted by UTF-8 byte order (U+E000 before U+10000) instead of RFC 8785 UTF-16 code units.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-007",
+        "SPEC-JCS-010"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-14-wrong-utf16-key-order/trust_store.jcs.json",
+      "vector_id": "neg-jcs-14-wrong-utf16-key-order"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-15-noncanonical-escape",
+      "category": "negative_jcs",
+      "description": "Uppercase control escape \\u001F instead of lowercase \\u001f.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-008",
+        "SPEC-JCS-010"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-15-noncanonical-escape/trust_store.jcs.json",
+      "vector_id": "neg-jcs-15-noncanonical-escape"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-16-extraneous-whitespace",
+      "category": "negative_jcs",
+      "description": "Insignificant space after colon in manifest.jcs.json.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-009",
+        "SPEC-JCS-010"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-16-extraneous-whitespace/trust_store.jcs.json",
+      "vector_id": "neg-jcs-16-extraneous-whitespace"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-17-crlf-ndjson",
+      "category": "negative_jcs",
+      "description": "CRLF line endings in events.jcs.ndjson instead of strict LF.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-010"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-17-crlf-ndjson/trust_store.jcs.json",
+      "vector_id": "neg-jcs-17-crlf-ndjson"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-18-fuzz-max-depth-65",
+      "category": "negative_jcs",
+      "description": "Fuzz-pinned finding: non-empty container nesting depth = 65 exceeds SPEC-JCS-011 limit (64).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-011"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-18-fuzz-max-depth-65/trust_store.jcs.json",
+      "vector_id": "neg-jcs-18-fuzz-max-depth-65"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-19-fuzz-empty-array-depth-65",
+      "category": "negative_jcs",
+      "description": "Fuzz-pinned finding: empty innermost array at container nesting depth = 65 must also be rejected.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-011"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-19-fuzz-empty-array-depth-65/trust_store.jcs.json",
+      "vector_id": "neg-jcs-19-fuzz-empty-array-depth-65"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-01-unknown-field",
+      "category": "negative_schema",
+      "description": "Unknown field present on Manifest object.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-001",
+        "SPEC-CLI-003",
+        "SPEC-CLI-004"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-01-unknown-field/trust_store.jcs.json",
+      "vector_id": "neg-schema-01-unknown-field"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-02-uppercase-hex",
+      "category": "negative_schema",
+      "description": "Uppercase hex digit 'A' in prev_hash field.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-SIG-001",
+        "SPEC-CLI-004"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-02-uppercase-hex/trust_store.jcs.json",
+      "vector_id": "neg-schema-02-uppercase-hex"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-03-duplicate-pubkey-across-domains",
+      "category": "negative_schema",
+      "description": "Two trust domains sharing an identical public_key_hex in trust_store.jcs.json.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-SIG-003"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-03-duplicate-pubkey-across-domains/trust_store.jcs.json",
+      "vector_id": "neg-schema-03-duplicate-pubkey-across-domains"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-04-unsealed-recovery-verifier-key",
+      "category": "negative_schema",
+      "description": "recovery_verifier key marked off_host_sealed=false in trust store.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-SIG-003"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-04-unsealed-recovery-verifier-key/trust_store.jcs.json",
+      "vector_id": "neg-schema-04-unsealed-recovery-verifier-key"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-05-ml-verdict-clear",
+      "category": "negative_schema",
+      "description": "ML detection channel attempting to emit CLEAR verdict.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-006"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-05-ml-verdict-clear/trust_store.jcs.json",
+      "vector_id": "neg-schema-05-ml-verdict-clear"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-06-ml-verdict-block",
+      "category": "negative_schema",
+      "description": "ML detection channel attempting authoritative BLOCK instead of ESCALATE.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-006"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-06-ml-verdict-block/trust_store.jcs.json",
+      "vector_id": "neg-schema-06-ml-verdict-block"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-07-non-monotonic-containment",
+      "category": "negative_schema",
+      "description": "Non-monotonic containment transition attempting downgrade FROZEN -> RUNNING.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-006"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-07-non-monotonic-containment/trust_store.jcs.json",
+      "vector_id": "neg-schema-07-non-monotonic-containment"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-08-shadow-sink-before-snapshot",
+      "category": "negative_schema",
+      "description": "SHADOW_SINK_EXCHANGE occurring in FROZEN prior to SNAPSHOTTED.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-006"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-08-shadow-sink-before-snapshot/trust_store.jcs.json",
+      "vector_id": "neg-schema-08-shadow-sink-before-snapshot"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-09-recovered-without-attestation-event",
+      "category": "negative_schema",
+      "description": "Transition TORN_DOWN -> RECOVERED without preceding RECOVERY_ATTESTATION event.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-006"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-09-recovered-without-attestation-event/trust_store.jcs.json",
+      "vector_id": "neg-schema-09-recovered-without-attestation-event"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-10-recovery-unknown-writes",
+      "category": "negative_schema",
+      "description": "Recovery attestation with write_summary.unknown=1 must block recovery.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-REC-001"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-10-recovery-unknown-writes/trust_store.jcs.json",
+      "vector_id": "neg-schema-10-recovery-unknown-writes"
+    },
+    {
+      "bundle_relpath": "bundles/neg-schema-11-recovery-post-taint-baseline",
+      "category": "negative_schema",
+      "description": "Recovery attestation restoring from baseline_created_seq >= first_tainted_seq.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-REC-001"
+      ],
+      "trust_store_relpath": "bundles/neg-schema-11-recovery-post-taint-baseline/trust_store.jcs.json",
+      "vector_id": "neg-schema-11-recovery-post-taint-baseline"
+    },
+    {
+      "bundle_relpath": "bundles/neg-chain-01-empty-events",
+      "category": "negative_chain",
+      "description": "Empty events.jcs.ndjson file (zero records).",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-002",
+        "SPEC-CLI-003",
+        "SPEC-CLI-004"
+      ],
+      "trust_store_relpath": "bundles/neg-chain-01-empty-events/trust_store.jcs.json",
+      "vector_id": "neg-chain-01-empty-events"
+    },
+    {
+      "bundle_relpath": "bundles/neg-chain-02-nonzero-start-seq",
+      "category": "negative_chain",
+      "description": "First record in events.jcs.ndjson has seq=1 instead of seq=0.",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-002"
+      ],
+      "trust_store_relpath": "bundles/neg-chain-02-nonzero-start-seq/trust_store.jcs.json",
+      "vector_id": "neg-chain-02-nonzero-start-seq"
+    },
+    {
+      "bundle_relpath": "bundles/neg-chain-03-sequence-gap",
+      "category": "negative_chain",
+      "description": "Sequence gap jumping from seq=0 to seq=2.",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-002"
+      ],
+      "trust_store_relpath": "bundles/neg-chain-03-sequence-gap/trust_store.jcs.json",
+      "vector_id": "neg-chain-03-sequence-gap"
+    },
+    {
+      "bundle_relpath": "bundles/neg-chain-04-duplicate-seq",
+      "category": "negative_chain",
+      "description": "Duplicate sequence number seq=0 repeated on second record.",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-002"
+      ],
+      "trust_store_relpath": "bundles/neg-chain-04-duplicate-seq/trust_store.jcs.json",
+      "vector_id": "neg-chain-04-duplicate-seq"
+    },
+    {
+      "bundle_relpath": "bundles/neg-chain-05-bad-genesis-prev-hash",
+      "category": "negative_chain",
+      "description": "Genesis record seq=0 has non-zero prev_hash.",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-003"
+      ],
+      "trust_store_relpath": "bundles/neg-chain-05-bad-genesis-prev-hash/trust_store.jcs.json",
+      "vector_id": "neg-chain-05-bad-genesis-prev-hash"
+    },
+    {
+      "bundle_relpath": "bundles/neg-chain-06-broken-prev-hash-link",
+      "category": "negative_chain",
+      "description": "Record seq=1 prev_hash does not match record seq=0 record_hash.",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-003"
+      ],
+      "trust_store_relpath": "bundles/neg-chain-06-broken-prev-hash-link/trust_store.jcs.json",
+      "vector_id": "neg-chain-06-broken-prev-hash-link"
+    },
+    {
+      "bundle_relpath": "bundles/neg-chain-07-tampered-record-hash",
+      "category": "negative_chain",
+      "description": "Mutated payload without recomputing record_hash.",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-004"
+      ],
+      "trust_store_relpath": "bundles/neg-chain-07-tampered-record-hash/trust_store.jcs.json",
+      "vector_id": "neg-chain-07-tampered-record-hash"
+    },
+    {
+      "bundle_relpath": "bundles/neg-chain-08-run-id-mismatch",
+      "category": "negative_chain",
+      "description": "Event run_id does not match manifest.run_id.",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-002"
+      ],
+      "trust_store_relpath": "bundles/neg-chain-08-run-id-mismatch/trust_store.jcs.json",
+      "vector_id": "neg-chain-08-run-id-mismatch"
+    },
+    {
+      "bundle_relpath": "bundles/neg-chain-09-negative-seq",
+      "category": "negative_chain",
+      "description": "Negative SafeInt seq=-1 on EvidenceRecord evaluated in Phase D (Exit 12).",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-CHAIN-002",
+        "SPEC-CLI-003"
+      ],
+      "trust_store_relpath": "bundles/neg-chain-09-negative-seq/trust_store.jcs.json",
+      "vector_id": "neg-chain-09-negative-seq"
+    },
+    {
+      "bundle_relpath": "bundles/neg-sig-01-wrong-domain-for-event-type",
+      "category": "negative_sig",
+      "description": "DETECTION_VERDICT emitted under broker_gateway domain instead of detection_engine.",
+      "expected_exit_code": 13,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-SIG-004",
+        "SPEC-CLI-003",
+        "SPEC-CLI-004"
+      ],
+      "trust_store_relpath": "bundles/neg-sig-01-wrong-domain-for-event-type/trust_store.jcs.json",
+      "vector_id": "neg-sig-01-wrong-domain-for-event-type"
+    },
+    {
+      "bundle_relpath": "bundles/neg-sig-02-key-domain-mismatch",
+      "category": "negative_sig",
+      "description": "Record claims trust_domain=detection_engine while signer_key_id belongs to broker_gateway.",
+      "expected_exit_code": 13,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-SIG-003",
+        "SPEC-CHAIN-005"
+      ],
+      "trust_store_relpath": "bundles/neg-sig-02-key-domain-mismatch/trust_store.jcs.json",
+      "vector_id": "neg-sig-02-key-domain-mismatch"
+    },
+    {
+      "bundle_relpath": "bundles/neg-sig-03-forged-event-signature",
+      "category": "negative_sig",
+      "description": "Corrupted Ed25519 signature on event record.",
+      "expected_exit_code": 13,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-SIG-002",
+        "SPEC-CHAIN-005"
+      ],
+      "trust_store_relpath": "bundles/neg-sig-03-forged-event-signature/trust_store.jcs.json",
+      "vector_id": "neg-sig-03-forged-event-signature"
+    },
+    {
+      "bundle_relpath": "bundles/neg-sig-04-noncanonical-s-malleable",
+      "category": "negative_sig",
+      "description": "Non-canonical Ed25519 signature with S + L >= L testing strict RFC 8032 malleability rejection.",
+      "expected_exit_code": 13,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-SIG-002"
+      ],
+      "trust_store_relpath": "bundles/neg-sig-04-noncanonical-s-malleable/trust_store.jcs.json",
+      "vector_id": "neg-sig-04-noncanonical-s-malleable"
+    },
+    {
+      "bundle_relpath": "bundles/neg-sig-05-small-order-pubkey",
+      "category": "negative_sig",
+      "description": "Small-order Edwards identity point (0100...00) in trust_store.jcs.json.",
+      "expected_exit_code": 13,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-SIG-002"
+      ],
+      "trust_store_relpath": "bundles/neg-sig-05-small-order-pubkey/trust_store.jcs.json",
+      "vector_id": "neg-sig-05-small-order-pubkey"
+    },
+    {
+      "bundle_relpath": "bundles/neg-sig-06-unauthorized-anchor-domain",
+      "category": "negative_sig",
+      "description": "Chain-head anchor signed by broker_gateway, which is not an authorized anchor trust domain.",
+      "expected_exit_code": 13,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-ANCHOR-001",
+        "SPEC-ANCHOR-003"
+      ],
+      "trust_store_relpath": "bundles/neg-sig-06-unauthorized-anchor-domain/trust_store.jcs.json",
+      "vector_id": "neg-sig-06-unauthorized-anchor-domain"
+    },
+    {
+      "bundle_relpath": "bundles/neg-anchor-01-missing-anchor",
+      "category": "negative_anchor",
+      "description": "Missing chain_head.jcs.json external anchor file.",
+      "expected_exit_code": 14,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-ANCHOR-001",
+        "SPEC-CLI-003",
+        "SPEC-CLI-004"
+      ],
+      "trust_store_relpath": "bundles/neg-anchor-01-missing-anchor/trust_store.jcs.json",
+      "vector_id": "neg-anchor-01-missing-anchor"
+    },
+    {
+      "bundle_relpath": "bundles/neg-anchor-02-tail-truncation",
+      "category": "negative_anchor",
+      "description": "Tail-truncation attack: final event dropped from events.jcs.ndjson while external anchor commits head_seq=3.",
+      "expected_exit_code": 14,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-ANCHOR-002"
+      ],
+      "trust_store_relpath": "bundles/neg-anchor-02-tail-truncation/trust_store.jcs.json",
+      "vector_id": "neg-anchor-02-tail-truncation"
+    },
+    {
+      "bundle_relpath": "bundles/neg-anchor-03-unanchored-append",
+      "category": "negative_anchor",
+      "description": "Unanchored append: valid signed event appended past external anchor head_seq.",
+      "expected_exit_code": 14,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-ANCHOR-002"
+      ],
+      "trust_store_relpath": "bundles/neg-anchor-03-unanchored-append/trust_store.jcs.json",
+      "vector_id": "neg-anchor-03-unanchored-append"
+    },
+    {
+      "bundle_relpath": "bundles/neg-anchor-04-attestation-wrong-head",
+      "category": "negative_anchor",
+      "description": "Recovery attestation signed by recovery_verifier but bound to stale non-head event.",
+      "expected_exit_code": 14,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-REC-001"
+      ],
+      "trust_store_relpath": "bundles/neg-anchor-04-attestation-wrong-head/trust_store.jcs.json",
+      "vector_id": "neg-anchor-04-attestation-wrong-head"
+    },
+    {
+      "bundle_relpath": "bundles/neg-anchor-05-recovered-missing-external-attestation",
+      "category": "negative_anchor",
+      "description": "Event log validly reaches RECOVERED state, but external recovery_attestation.jcs.json is missing.",
+      "expected_exit_code": 14,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-REC-001",
+        "SPEC-CLI-003"
+      ],
+      "trust_store_relpath": "bundles/neg-anchor-05-recovered-missing-external-attestation/trust_store.jcs.json",
+      "vector_id": "neg-anchor-05-recovered-missing-external-attestation"
+    }
+  ]
+}

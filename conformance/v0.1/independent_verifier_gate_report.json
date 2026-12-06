@@ -1,0 +1,443 @@
+{
+  "spec_version": "acdcr-spec/v0.1-draft",
+  "epistemic_scope_notice": "Passing all vectors across the Rust acdcr-verify implementation and the subagent Python verifier proves internal specification-to-verifier consistency within the same authoring environment, NOT external third-party implementability. External implementability requires an independent external team with zero shared authorship, prompts, or harness context.",
+  "total_vectors": 54,
+  "exact_exit_code_agreements": 54,
+  "accept_reject_agreements": 54,
+  "mismatches": [],
+  "gate_passed": true,
+  "results": [
+    {
+      "vector_id": "pos-01-nominal-run",
+      "expected_exit": 0,
+      "rust_exit": 0,
+      "cleanroom_py_exit": 0,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "pos-02-full-containment-shadow-and-recovery",
+      "expected_exit": 0,
+      "rust_exit": 0,
+      "cleanroom_py_exit": 0,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "pos-03-max-depth-64-boundary",
+      "expected_exit": 0,
+      "rust_exit": 0,
+      "cleanroom_py_exit": 0,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-cli-01-missing-manifest",
+      "expected_exit": 2,
+      "rust_exit": 2,
+      "cleanroom_py_exit": 2,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-01-utf8-bom",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-02-invalid-utf8",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-03-lone-surrogate",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-04-float-decimal",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-05-exponent-number",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-06-negative-zero",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-07-leading-zero",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-08-int-above-max-safe",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-09-int-below-min-safe",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-10-non-nfc-string",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-11-non-nfc-key",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-12-duplicate-key-literal",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-13-duplicate-key-escaped",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-14-wrong-utf16-key-order",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-15-noncanonical-escape",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-16-extraneous-whitespace",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-17-crlf-ndjson",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-18-fuzz-max-depth-65",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-19-fuzz-empty-array-depth-65",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-01-unknown-field",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-02-uppercase-hex",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-03-duplicate-pubkey-across-domains",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-04-unsealed-recovery-verifier-key",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-05-ml-verdict-clear",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-06-ml-verdict-block",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-07-non-monotonic-containment",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-08-shadow-sink-before-snapshot",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-09-recovered-without-attestation-event",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-10-recovery-unknown-writes",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-schema-11-recovery-post-taint-baseline",
+      "expected_exit": 11,
+      "rust_exit": 11,
+      "cleanroom_py_exit": 11,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-chain-01-empty-events",
+      "expected_exit": 12,
+      "rust_exit": 12,
+      "cleanroom_py_exit": 12,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-chain-02-nonzero-start-seq",
+      "expected_exit": 12,
+      "rust_exit": 12,
+      "cleanroom_py_exit": 12,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-chain-03-sequence-gap",
+      "expected_exit": 12,
+      "rust_exit": 12,
+      "cleanroom_py_exit": 12,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-chain-04-duplicate-seq",
+      "expected_exit": 12,
+      "rust_exit": 12,
+      "cleanroom_py_exit": 12,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-chain-05-bad-genesis-prev-hash",
+      "expected_exit": 12,
+      "rust_exit": 12,
+      "cleanroom_py_exit": 12,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-chain-06-broken-prev-hash-link",
+      "expected_exit": 12,
+      "rust_exit": 12,
+      "cleanroom_py_exit": 12,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-chain-07-tampered-record-hash",
+      "expected_exit": 12,
+      "rust_exit": 12,
+      "cleanroom_py_exit": 12,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-chain-08-run-id-mismatch",
+      "expected_exit": 12,
+      "rust_exit": 12,
+      "cleanroom_py_exit": 12,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-chain-09-negative-seq",
+      "expected_exit": 12,
+      "rust_exit": 12,
+      "cleanroom_py_exit": 12,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-sig-01-wrong-domain-for-event-type",
+      "expected_exit": 13,
+      "rust_exit": 13,
+      "cleanroom_py_exit": 13,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-sig-02-key-domain-mismatch",
+      "expected_exit": 13,
+      "rust_exit": 13,
+      "cleanroom_py_exit": 13,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-sig-03-forged-event-signature",
+      "expected_exit": 13,
+      "rust_exit": 13,
+      "cleanroom_py_exit": 13,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-sig-04-noncanonical-s-malleable",
+      "expected_exit": 13,
+      "rust_exit": 13,
+      "cleanroom_py_exit": 13,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-sig-05-small-order-pubkey",
+      "expected_exit": 13,
+      "rust_exit": 13,
+      "cleanroom_py_exit": 13,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-sig-06-unauthorized-anchor-domain",
+      "expected_exit": 13,
+      "rust_exit": 13,
+      "cleanroom_py_exit": 13,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-anchor-01-missing-anchor",
+      "expected_exit": 14,
+      "rust_exit": 14,
+      "cleanroom_py_exit": 14,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-anchor-02-tail-truncation",
+      "expected_exit": 14,
+      "rust_exit": 14,
+      "cleanroom_py_exit": 14,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-anchor-03-unanchored-append",
+      "expected_exit": 14,
+      "rust_exit": 14,
+      "cleanroom_py_exit": 14,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-anchor-04-attestation-wrong-head",
+      "expected_exit": 14,
+      "rust_exit": 14,
+      "cleanroom_py_exit": 14,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-anchor-05-recovered-missing-external-attestation",
+      "expected_exit": 14,
+      "rust_exit": 14,
+      "cleanroom_py_exit": 14,
+      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    }
+  ]
+}

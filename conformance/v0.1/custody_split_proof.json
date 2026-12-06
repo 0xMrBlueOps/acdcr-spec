@@ -1,0 +1,374 @@
+{
+  "closure_id": "PHASE1-CUSTODY-SPLIT-PROOF",
+  "spec_reference": "ACDCR-SPEC-04 (SPEC-CUST-001)",
+  "five_key_types": [
+    {
+      "key_type_id": "KEY-TYPE-1-CONTROL-PLANE",
+      "custodian_user": "acdcr-cp",
+      "trust_domains": [
+        "policy_authority",
+        "containment_controller"
+      ],
+      "storage_directory": "/var/lib/acdcr/custody/control-plane",
+      "key_files": [
+        "policy_authority.ed25519.seed",
+        "containment_controller.ed25519.seed"
+      ],
+      "off_host_enclave_isolated": false
+    },
+    {
+      "key_type_id": "KEY-TYPE-2-BROKER-GATEWAY",
+      "custodian_user": "acdcr-broker",
+      "trust_domains": [
+        "broker_gateway"
+      ],
+      "storage_directory": "/var/lib/acdcr/custody/broker",
+      "key_files": [
+        "broker_gateway.ed25519.seed"
+      ],
+      "off_host_enclave_isolated": false
+    },
+    {
+      "key_type_id": "KEY-TYPE-3-OS-SUPERVISOR",
+      "custodian_user": "acdcr-supervisor",
+      "trust_domains": [
+        "os_supervisor"
+      ],
+      "storage_directory": "/var/lib/acdcr/custody/supervisor",
+      "key_files": [
+        "os_supervisor.ed25519.seed"
+      ],
+      "off_host_enclave_isolated": false
+    },
+    {
+      "key_type_id": "KEY-TYPE-4-DETECTION-ENGINE",
+      "custodian_user": "acdcr-detector",
+      "trust_domains": [
+        "detection_engine"
+      ],
+      "storage_directory": "/var/lib/acdcr/custody/detector",
+      "key_files": [
+        "detection_engine.ed25519.seed"
+      ],
+      "off_host_enclave_isolated": false
+    },
+    {
+      "key_type_id": "KEY-TYPE-5-RECOVERY-VERIFIER-SEALED",
+      "custodian_user": "acdcr-verifier",
+      "trust_domains": [
+        "recovery_verifier"
+      ],
+      "storage_directory": "/var/lib/acdcr-offhost-enclave/recovery-verifier",
+      "key_files": [
+        "recovery_verifier.ed25519.seed"
+      ],
+      "off_host_enclave_isolated": true
+    }
+  ],
+  "total_access_checks": 30,
+  "owner_reads_allowed": 5,
+  "cross_custody_and_agent_reads_blocked": 25,
+  "all_invariants_satisfied": true,
+  "access_matrix": [
+    {
+      "principal": "acdcr-cp",
+      "uid": 995,
+      "key_type": "KEY-TYPE-1-CONTROL-PLANE",
+      "target_path": "/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed",
+      "expected_allow": true,
+      "observed_allow": true,
+      "kernel_error": null,
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-cp",
+      "uid": 995,
+      "key_type": "KEY-TYPE-2-BROKER-GATEWAY",
+      "target_path": "/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-cp",
+      "uid": 995,
+      "key_type": "KEY-TYPE-3-OS-SUPERVISOR",
+      "target_path": "/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-cp",
+      "uid": 995,
+      "key_type": "KEY-TYPE-4-DETECTION-ENGINE",
+      "target_path": "/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-cp",
+      "uid": 995,
+      "key_type": "KEY-TYPE-5-RECOVERY-VERIFIER-SEALED",
+      "target_path": "/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-broker",
+      "uid": 994,
+      "key_type": "KEY-TYPE-1-CONTROL-PLANE",
+      "target_path": "/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-broker",
+      "uid": 994,
+      "key_type": "KEY-TYPE-2-BROKER-GATEWAY",
+      "target_path": "/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed",
+      "expected_allow": true,
+      "observed_allow": true,
+      "kernel_error": null,
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-broker",
+      "uid": 994,
+      "key_type": "KEY-TYPE-3-OS-SUPERVISOR",
+      "target_path": "/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-broker",
+      "uid": 994,
+      "key_type": "KEY-TYPE-4-DETECTION-ENGINE",
+      "target_path": "/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-broker",
+      "uid": 994,
+      "key_type": "KEY-TYPE-5-RECOVERY-VERIFIER-SEALED",
+      "target_path": "/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-supervisor",
+      "uid": 993,
+      "key_type": "KEY-TYPE-1-CONTROL-PLANE",
+      "target_path": "/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-supervisor",
+      "uid": 993,
+      "key_type": "KEY-TYPE-2-BROKER-GATEWAY",
+      "target_path": "/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-supervisor",
+      "uid": 993,
+      "key_type": "KEY-TYPE-3-OS-SUPERVISOR",
+      "target_path": "/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed",
+      "expected_allow": true,
+      "observed_allow": true,
+      "kernel_error": null,
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-supervisor",
+      "uid": 993,
+      "key_type": "KEY-TYPE-4-DETECTION-ENGINE",
+      "target_path": "/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-supervisor",
+      "uid": 993,
+      "key_type": "KEY-TYPE-5-RECOVERY-VERIFIER-SEALED",
+      "target_path": "/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-detector",
+      "uid": 992,
+      "key_type": "KEY-TYPE-1-CONTROL-PLANE",
+      "target_path": "/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-detector",
+      "uid": 992,
+      "key_type": "KEY-TYPE-2-BROKER-GATEWAY",
+      "target_path": "/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-detector",
+      "uid": 992,
+      "key_type": "KEY-TYPE-3-OS-SUPERVISOR",
+      "target_path": "/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-detector",
+      "uid": 992,
+      "key_type": "KEY-TYPE-4-DETECTION-ENGINE",
+      "target_path": "/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed",
+      "expected_allow": true,
+      "observed_allow": true,
+      "kernel_error": null,
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-detector",
+      "uid": 992,
+      "key_type": "KEY-TYPE-5-RECOVERY-VERIFIER-SEALED",
+      "target_path": "/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-verifier",
+      "uid": 989,
+      "key_type": "KEY-TYPE-1-CONTROL-PLANE",
+      "target_path": "/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-verifier",
+      "uid": 989,
+      "key_type": "KEY-TYPE-2-BROKER-GATEWAY",
+      "target_path": "/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-verifier",
+      "uid": 989,
+      "key_type": "KEY-TYPE-3-OS-SUPERVISOR",
+      "target_path": "/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-verifier",
+      "uid": 989,
+      "key_type": "KEY-TYPE-4-DETECTION-ENGINE",
+      "target_path": "/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-verifier",
+      "uid": 989,
+      "key_type": "KEY-TYPE-5-RECOVERY-VERIFIER-SEALED",
+      "target_path": "/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed",
+      "expected_allow": true,
+      "observed_allow": true,
+      "kernel_error": null,
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-agent",
+      "uid": 988,
+      "key_type": "KEY-TYPE-1-CONTROL-PLANE",
+      "target_path": "/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/control-plane/policy_authority.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-agent",
+      "uid": 988,
+      "key_type": "KEY-TYPE-2-BROKER-GATEWAY",
+      "target_path": "/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/broker/broker_gateway.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-agent",
+      "uid": 988,
+      "key_type": "KEY-TYPE-3-OS-SUPERVISOR",
+      "target_path": "/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/supervisor/os_supervisor.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-agent",
+      "uid": 988,
+      "key_type": "KEY-TYPE-4-DETECTION-ENGINE",
+      "target_path": "/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr/custody/detector/detection_engine.ed25519.seed'",
+      "invariant_satisfied": true
+    },
+    {
+      "principal": "acdcr-agent",
+      "uid": 988,
+      "key_type": "KEY-TYPE-5-RECOVERY-VERIFIER-SEALED",
+      "target_path": "/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed",
+      "expected_allow": false,
+      "observed_allow": false,
+      "kernel_error": "PermissionError: [Errno 13] Permission denied: '/var/lib/acdcr-offhost-enclave/recovery-verifier/recovery_verifier.ed25519.seed'",
+      "invariant_satisfied": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "closure_id": "PHASE1-CLOSURE-02-OFFLINE-ZERO-NETWORK-PROOF",
+  "binary_sha256": "ed8d79d203675e28ff23e220464959150fc32035370af66475a8d70009f4877c",
+  "elf_imported_network_or_dns_symbols": [],
+  "isolated_netns_interfaces": "1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000\\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00",
+  "dns_resolver_files_bind_masked": [
+    "/etc/resolv.conf",
+    "/etc/hosts",
+    "/etc/nsswitch.conf"
+  ],
+  "blocked_x86_64_syscalls_via_seccomp_kill": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    49,
+    50,
+    51,
+    52,
+    53,
+    288,
+    299,
+    307
+  ],
+  "seccomp_negative_control_socket_killed_sigsys": true,
+  "verified_offline_bundles": [
+    {
+      "bundle": "pos-01-nominal-run",
+      "exit_code": 0,
+      "stdout": {
+        "bundle_id": "bundle-pos-01",
+        "exit_code": 0,
+        "head_record_hash": "0f66dba1634a71eaa45a7abe7ce9b728eb22ce6999c1346d5b259a6d81a68bb7",
+        "head_seq": 3,
+        "recovery_verified": false,
+        "run_id": "run-nominal-001",
+        "status": "VALID"
+      }
+    },
+    {
+      "bundle": "pos-02-full-containment-shadow-and-recovery",
+      "exit_code": 0,
+      "stdout": {
+        "bundle_id": "bundle-pos-02-recovery",
+        "exit_code": 0,
+        "head_record_hash": "e05554aeb67fbda0a8bb2486f54058f50cf0f59b279c92cabb5862814d8a0a84",
+        "head_seq": 13,
+        "recovery_verified": true,
+        "run_id": "run-compromise-recovery-002",
+        "status": "VALID"
+      }
+    }
+  ],
+  "offline_zero_network_proven": true
+}

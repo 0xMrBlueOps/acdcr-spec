@@ -1,0 +1,26 @@
+{
+  "closure_id": "PHASE1-CLOSURE-01-GATE-RED-PROOF",
+  "mutated_vector_id": "pos-01-nominal-run",
+  "mutation_applied": "Truncated final EvidenceRecord (seq=3) from events.jcs.ndjson while external chain_head.jcs.json commits head_seq=3 and manifest expects exit_code=0.",
+  "original_events_sha256": "91c0fa558f5a57c8f7d40268a00ca13cf7eddee1a11f009f434d34e4aa906bc5",
+  "mutated_events_sha256": "3178ee45360a4c3a4b58d798ce0332862307607b206ba927cd4d27b4dc031840",
+  "manifest_expected_exit_code": 0,
+  "observed_rust_exit_code": 14,
+  "observed_rust_stdout": {
+    "error_code": "ANCHOR_OR_ATTESTATION_MISMATCH",
+    "exit_code": 14,
+    "reason": "chain_head.head_seq (3) != last event seq (2) (tail truncation or unanchored append)",
+    "status": "INVALID"
+  },
+  "observed_cleanroom_py_exit_code": 14,
+  "observed_cleanroom_py_stdout": {
+    "error_code": "ANCHOR_OR_ATTESTATION_MISMATCH",
+    "exit_code": 14,
+    "reason": "chain_head.head_seq (3) != last_event.seq (2)",
+    "status": "INVALID"
+  },
+  "mismatch_against_manifest_detected": true,
+  "gate_passed_under_mutation": false,
+  "differential_divergence_simulation_detected": true,
+  "red_gate_verified": true
+}
