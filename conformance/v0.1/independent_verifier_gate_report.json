@@ -1,9 +1,9 @@
 {
+  "spec_amendment": "RFC-0001 (v0.1-draft+a1)",
   "spec_version": "acdcr-spec/v0.1-draft",
-  "epistemic_scope_notice": "Passing all vectors across the Rust acdcr-verify implementation and the subagent Python verifier proves internal specification-to-verifier consistency within the same authoring environment, NOT external third-party implementability. External implementability requires an independent external team with zero shared authorship, prompts, or harness context.",
-  "total_vectors": 54,
-  "exact_exit_code_agreements": 54,
-  "accept_reject_agreements": 54,
+  "epistemic_scope_notice": "Passing all vectors across the Rust acdcr-verify implementation and the subagent Python verifier proves internal specification-to-verifier consistency within the same authoring environment, NOT external third-party implementability.",
+  "total_vectors": 69,
+  "exact_exit_code_agreements": 69,
   "mismatches": [],
   "gate_passed": true,
   "results": [
@@ -12,7 +12,6 @@
       "expected_exit": 0,
       "rust_exit": 0,
       "cleanroom_py_exit": 0,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -20,7 +19,6 @@
       "expected_exit": 0,
       "rust_exit": 0,
       "cleanroom_py_exit": 0,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -28,7 +26,6 @@
       "expected_exit": 0,
       "rust_exit": 0,
       "cleanroom_py_exit": 0,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -36,7 +33,6 @@
       "expected_exit": 2,
       "rust_exit": 2,
       "cleanroom_py_exit": 2,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -44,7 +40,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -52,7 +47,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -60,7 +54,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -68,7 +61,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -76,7 +68,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -84,7 +75,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -92,7 +82,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -100,7 +89,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -108,7 +96,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -116,7 +103,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -124,7 +110,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -132,7 +117,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -140,7 +124,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -148,7 +131,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -156,7 +138,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -164,7 +145,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -172,7 +152,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -180,7 +159,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -188,7 +166,6 @@
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -196,7 +173,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -204,7 +180,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -212,7 +187,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -220,7 +194,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -228,7 +201,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -236,7 +208,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -244,7 +215,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -252,7 +222,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -260,7 +229,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -268,7 +236,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -276,7 +243,6 @@
       "expected_exit": 11,
       "rust_exit": 11,
       "cleanroom_py_exit": 11,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -284,7 +250,6 @@
       "expected_exit": 12,
       "rust_exit": 12,
       "cleanroom_py_exit": 12,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -292,7 +257,6 @@
       "expected_exit": 12,
       "rust_exit": 12,
       "cleanroom_py_exit": 12,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -300,7 +264,6 @@
       "expected_exit": 12,
       "rust_exit": 12,
       "cleanroom_py_exit": 12,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -308,7 +271,6 @@
       "expected_exit": 12,
       "rust_exit": 12,
       "cleanroom_py_exit": 12,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -316,7 +278,6 @@
       "expected_exit": 12,
       "rust_exit": 12,
       "cleanroom_py_exit": 12,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -324,7 +285,6 @@
       "expected_exit": 12,
       "rust_exit": 12,
       "cleanroom_py_exit": 12,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -332,7 +292,6 @@
       "expected_exit": 12,
       "rust_exit": 12,
       "cleanroom_py_exit": 12,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -340,7 +299,6 @@
       "expected_exit": 12,
       "rust_exit": 12,
       "cleanroom_py_exit": 12,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -348,7 +306,6 @@
       "expected_exit": 12,
       "rust_exit": 12,
       "cleanroom_py_exit": 12,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -356,7 +313,6 @@
       "expected_exit": 13,
       "rust_exit": 13,
       "cleanroom_py_exit": 13,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -364,7 +320,6 @@
       "expected_exit": 13,
       "rust_exit": 13,
       "cleanroom_py_exit": 13,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -372,7 +327,6 @@
       "expected_exit": 13,
       "rust_exit": 13,
       "cleanroom_py_exit": 13,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -380,7 +334,6 @@
       "expected_exit": 13,
       "rust_exit": 13,
       "cleanroom_py_exit": 13,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -388,7 +341,6 @@
       "expected_exit": 13,
       "rust_exit": 13,
       "cleanroom_py_exit": 13,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -396,7 +348,6 @@
       "expected_exit": 13,
       "rust_exit": 13,
       "cleanroom_py_exit": 13,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -404,7 +355,6 @@
       "expected_exit": 14,
       "rust_exit": 14,
       "cleanroom_py_exit": 14,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -412,7 +362,6 @@
       "expected_exit": 14,
       "rust_exit": 14,
       "cleanroom_py_exit": 14,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -420,7 +369,6 @@
       "expected_exit": 14,
       "rust_exit": 14,
       "cleanroom_py_exit": 14,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -428,7 +376,6 @@
       "expected_exit": 14,
       "rust_exit": 14,
       "cleanroom_py_exit": 14,
-      "accept_reject_agreement": true,
       "exact_exit_code_agreement": true
     },
     {
@@ -436,7 +383,111 @@
       "expected_exit": 14,
       "rust_exit": 14,
       "cleanroom_py_exit": 14,
-      "accept_reject_agreement": true,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "pos-04-max-object-members-1024",
+      "expected_exit": 0,
+      "rust_exit": 0,
+      "cleanroom_py_exit": 0,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "pos-05-max-array-elements-4096",
+      "expected_exit": 0,
+      "rust_exit": 0,
+      "cleanroom_py_exit": 0,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "pos-06-max-total-nodes-16384",
+      "expected_exit": 0,
+      "rust_exit": 0,
+      "cleanroom_py_exit": 0,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "pos-07-max-string-bytes-65536",
+      "expected_exit": 0,
+      "rust_exit": 0,
+      "cleanroom_py_exit": 0,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "pos-08-max-doc-bytes-1048576",
+      "expected_exit": 0,
+      "rust_exit": 0,
+      "cleanroom_py_exit": 0,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "pos-09-max-ndjson-line-bytes-1048576",
+      "expected_exit": 0,
+      "rust_exit": 0,
+      "cleanroom_py_exit": 0,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-20-empty-object-depth-65",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-21-object-members-1025",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-22-array-elements-4097",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-23-total-nodes-16385",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-24-string-bytes-65537",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-25-object-key-bytes-65537",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-26-doc-bytes-1048577",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-27-ndjson-line-bytes-1048577",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-28-adversarial-escape-flood-65537",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
       "exact_exit_code_agreement": true
     }
   ]

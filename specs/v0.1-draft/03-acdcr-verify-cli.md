@@ -1,7 +1,7 @@
 # `acdcr-verify` Offline Verification CLI Specification
 
 **Document ID:** `ACDCR-SPEC-03`  
-**Version:** `v0.1-draft`  
+**Version:** `v0.1-draft+a1` *(Amended by [`RFC-0001`](../../rfcs/0001-jcs-resource-exhaustion-limits.md))*  
 **Status:** Normative Specification
 
 ---
@@ -36,9 +36,9 @@ To guarantee deterministic exit codes when a bundle contains faults, verifiers *
 1. **Phase A — CLI Arguments & Required File Presence (`Exit 2` / `Exit 14`):**
    - Validate required CLI arguments (`--bundle`, `--trust-store`). If CLI flags are invalid or `--bundle`, `--bundle/manifest.jcs.json`, `--bundle/events.jcs.ndjson`, `--trust-store`, or an explicitly passed `--attestation` path does not exist / cannot be read, return **`2` (`CLI_USAGE_ERROR`)**.
    - Locate the chain-head anchor (`--anchor` if provided, else `<bundle>/chain_head.jcs.json`). If the anchor file is missing/unreadable, return **`14` (`ANCHOR_OR_ATTESTATION_MISMATCH`)**.
-2. **Phase B — Restricted-JCS Parse & Wire-Canonical Verification (`Exit 10`):**
-   - In order: `trust_store.jcs.json`, `manifest.jcs.json`, `events.jcs.ndjson` (line-by-line), `chain_head.jcs.json`, and `recovery_attestation.jcs.json` (if present).
-   - Validate `SPEC-JCS-001` through `SPEC-JCS-010` (UTF-8 without BOM, no lone surrogates, permitted types, no floats/exponents/`-0`/leading zeros, safe integer bounds `[-9007199254740991, +9007199254740991]`, NFC strings/keys, no duplicate keys, no empty/CRLF lines in NDJSON, and exact byte-for-byte wire canonicality). Any failure returns **`10` (`JCS_CANONICALIZATION_ERROR`)**.
+2. **Phase B — Restricted-JCS Parse, Resource Bounds & Wire-Canonical Verification (`Exit 10`):**
+   - In order: `trust_store.jcs.json`, `manifest.jcs.json`, `events.jcs.ndjson` (bounded stream + line-by-line), `chain_head.jcs.json`, and `recovery_attestation.jcs.json` (if present), reading each file via a bounded `LIMIT + 1` byte reader (`SPEC-JCS-012`, `SPEC-JCS-017`). Note that Phase A checks existence/openability of all required files (including `chain_head.jcs.json`) before Phase B parses their contents.
+   - Validate `SPEC-JCS-001` through `SPEC-JCS-017` (encoded byte bounds, UTF-8 without BOM, no lone surrogates, permitted types, no floats/exponents/`-0`/leading zeros, safe integer bounds `[-9007199254740991, +9007199254740991]`, decoded string/key byte length `<= 65,536`, NFC strings/keys, no duplicate keys, container depth `<= 64`, object members `<= 1,024`, array elements `<= 4,096`, total AST value nodes `<= 16,384`, iterative non-recursive traversal, no empty/CRLF lines in NDJSON, and exact byte-for-byte wire canonicality). Any failure returns **`10` (`JCS_CANONICALIZATION_ERROR`)**.
 3. **Phase C — Schema, Type & Security Invariant Validation (`Exit 11`):**
    - Validate exact required/allowed fields, non-empty strings, hex string formats (`[0-9a-f]` of exact length 64 or 128), `spec_version == "acdcr-spec/v0.1-draft"`, `trust_store` uniqueness (`key_id` and `public_key_hex`) and `recovery_verifier` `off_host_sealed == true`.
    - Validate enum membership against the 6 defined `TrustDomain` names (on `trust_store`, `events`, and `anchor_trust_domain`) and the 10 defined `EventType` names. Note: an unrecognized domain/event string is `11`, whereas a valid `TrustDomain` string that is not authorized for a given `event_type` (`SPEC-SIG-004`) or not in the 3 authorized anchor domains (`SPEC-ANCHOR-001`) is evaluated in Phase E (`13`).

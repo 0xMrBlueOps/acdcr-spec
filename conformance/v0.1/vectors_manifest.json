@@ -1,6 +1,7 @@
 {
+  "spec_amendment": "RFC-0001 (v0.1-draft+a1)",
   "spec_version": "acdcr-spec/v0.1-draft",
-  "total_vectors": 54,
+  "total_vectors": 69,
   "vectors": [
     {
       "bundle_relpath": "bundles/pos-01-nominal-run",
@@ -709,6 +710,195 @@
       ],
       "trust_store_relpath": "bundles/neg-anchor-05-recovered-missing-external-attestation/trust_store.jcs.json",
       "vector_id": "neg-anchor-05-recovered-missing-external-attestation"
+    },
+    {
+      "bundle_relpath": "bundles/pos-04-max-object-members-1024",
+      "category": "positive_bounds",
+      "description": "Exact-at-limit acceptance: payload JSON Object with 1,024 direct members (MAX_OBJECT_MEMBERS).",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-JCS-014",
+        "SPEC-JCS-017"
+      ],
+      "trust_store_relpath": "bundles/pos-04-max-object-members-1024/trust_store.jcs.json",
+      "vector_id": "pos-04-max-object-members-1024"
+    },
+    {
+      "bundle_relpath": "bundles/pos-05-max-array-elements-4096",
+      "category": "positive_bounds",
+      "description": "Exact-at-limit acceptance: JSON Array with 4,096 direct elements (MAX_ARRAY_ELEMENTS).",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-JCS-015",
+        "SPEC-JCS-017"
+      ],
+      "trust_store_relpath": "bundles/pos-05-max-array-elements-4096/trust_store.jcs.json",
+      "vector_id": "pos-05-max-array-elements-4096"
+    },
+    {
+      "bundle_relpath": "bundles/pos-06-max-total-nodes-16384",
+      "category": "positive_bounds",
+      "description": "Exact-at-limit acceptance: combined deep-and-wide record totaling exactly 16,384 AST value nodes.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-JCS-016",
+        "SPEC-JCS-017"
+      ],
+      "trust_store_relpath": "bundles/pos-06-max-total-nodes-16384/trust_store.jcs.json",
+      "vector_id": "pos-06-max-total-nodes-16384"
+    },
+    {
+      "bundle_relpath": "bundles/pos-07-max-string-bytes-65536",
+      "category": "positive_bounds",
+      "description": "Exact-at-limit acceptance: 65,536-byte UTF-8 object member key and 65,536-byte string value.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-JCS-013"
+      ],
+      "trust_store_relpath": "bundles/pos-07-max-string-bytes-65536/trust_store.jcs.json",
+      "vector_id": "pos-07-max-string-bytes-65536"
+    },
+    {
+      "bundle_relpath": "bundles/pos-08-max-doc-bytes-1048576",
+      "category": "positive_bounds",
+      "description": "Exact-at-limit acceptance: standalone trust_store.jcs.json of exact 1,048,576 raw bytes (1 MiB).",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-JCS-012",
+        "SPEC-JCS-017"
+      ],
+      "trust_store_relpath": "bundles/pos-08-max-doc-bytes-1048576/trust_store.jcs.json",
+      "vector_id": "pos-08-max-doc-bytes-1048576"
+    },
+    {
+      "bundle_relpath": "bundles/pos-09-max-ndjson-line-bytes-1048576",
+      "category": "positive_bounds",
+      "description": "Exact-at-limit acceptance: events.jcs.ndjson record line of exact 1,048,576 bytes (excluding LF).",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-JCS-012",
+        "SPEC-JCS-017"
+      ],
+      "trust_store_relpath": "bundles/pos-09-max-ndjson-line-bytes-1048576/trust_store.jcs.json",
+      "vector_id": "pos-09-max-ndjson-line-bytes-1048576"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-20-empty-object-depth-65",
+      "category": "negative_jcs_bounds",
+      "description": "One-over-limit rejection: empty innermost JSON Object at container nesting depth 65.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-011",
+        "SPEC-JCS-017"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-20-empty-object-depth-65/trust_store.jcs.json",
+      "vector_id": "neg-jcs-20-empty-object-depth-65"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-21-object-members-1025",
+      "category": "negative_jcs_bounds",
+      "description": "One-over-limit rejection: wide JSON Object with 1,025 direct members (exceeds 1,024).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-014"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-21-object-members-1025/trust_store.jcs.json",
+      "vector_id": "neg-jcs-21-object-members-1025"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-22-array-elements-4097",
+      "category": "negative_jcs_bounds",
+      "description": "One-over-limit rejection: wide JSON Array with 4,097 direct elements (exceeds 4,096).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-015"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-22-array-elements-4097/trust_store.jcs.json",
+      "vector_id": "neg-jcs-22-array-elements-4097"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-23-total-nodes-16385",
+      "category": "negative_jcs_bounds",
+      "description": "One-over-limit rejection: combined deep-and-wide record with 16,385 total AST value nodes (exceeds 16,384).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-016"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-23-total-nodes-16385/trust_store.jcs.json",
+      "vector_id": "neg-jcs-23-total-nodes-16385"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-24-string-bytes-65537",
+      "category": "negative_jcs_bounds",
+      "description": "One-over-limit rejection: JSON string value of 65,537 decoded UTF-8 bytes (exceeds 65,536).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-013"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-24-string-bytes-65537/trust_store.jcs.json",
+      "vector_id": "neg-jcs-24-string-bytes-65537"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-25-object-key-bytes-65537",
+      "category": "negative_jcs_bounds",
+      "description": "One-over-limit rejection: JSON object member key of 65,537 decoded UTF-8 bytes (exceeds 65,536).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-013"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-25-object-key-bytes-65537/trust_store.jcs.json",
+      "vector_id": "neg-jcs-25-object-key-bytes-65537"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-26-doc-bytes-1048577",
+      "category": "negative_jcs_bounds",
+      "description": "One-over-limit rejection: standalone trust_store.jcs.json of 1,048,577 raw bytes (exceeds 1 MiB).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-012",
+        "SPEC-JCS-017"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-26-doc-bytes-1048577/trust_store.jcs.json",
+      "vector_id": "neg-jcs-26-doc-bytes-1048577"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-27-ndjson-line-bytes-1048577",
+      "category": "negative_jcs_bounds",
+      "description": "One-over-limit rejection: events.jcs.ndjson record line of 1,048,577 bytes (exceeds 1 MiB).",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-012",
+        "SPEC-JCS-017"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-27-ndjson-line-bytes-1048577/trust_store.jcs.json",
+      "vector_id": "neg-jcs-27-ndjson-line-bytes-1048577"
+    },
+    {
+      "bundle_relpath": "bundles/neg-jcs-28-adversarial-escape-flood-65537",
+      "category": "negative_jcs_bounds",
+      "description": "Adversarial CPU/memory input: 65,537 decoded bytes encoded via \\u0041 escapes inside manifest.jcs.json.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-JCS-013",
+        "SPEC-JCS-017"
+      ],
+      "trust_store_relpath": "bundles/neg-jcs-28-adversarial-escape-flood-65537/trust_store.jcs.json",
+      "vector_id": "neg-jcs-28-adversarial-escape-flood-65537"
     }
   ]
 }

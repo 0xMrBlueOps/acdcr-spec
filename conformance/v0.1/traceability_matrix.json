@@ -1,6 +1,6 @@
 {
   "all_requirements_covered": true,
-  "requirement_count": 30,
+  "requirement_count": 36,
   "requirements": {
     "SPEC-JCS-001": [
       "pos-01-nominal-run",
@@ -56,7 +56,43 @@
     "SPEC-JCS-011": [
       "pos-03-max-depth-64-boundary",
       "neg-jcs-18-fuzz-max-depth-65",
-      "neg-jcs-19-fuzz-empty-array-depth-65"
+      "neg-jcs-19-fuzz-empty-array-depth-65",
+      "neg-jcs-20-empty-object-depth-65"
+    ],
+    "SPEC-JCS-012": [
+      "pos-08-max-doc-bytes-1048576",
+      "pos-09-max-ndjson-line-bytes-1048576",
+      "neg-jcs-26-doc-bytes-1048577",
+      "neg-jcs-27-ndjson-line-bytes-1048577"
+    ],
+    "SPEC-JCS-013": [
+      "pos-07-max-string-bytes-65536",
+      "neg-jcs-24-string-bytes-65537",
+      "neg-jcs-25-object-key-bytes-65537",
+      "neg-jcs-28-adversarial-escape-flood-65537"
+    ],
+    "SPEC-JCS-014": [
+      "pos-04-max-object-members-1024",
+      "neg-jcs-21-object-members-1025"
+    ],
+    "SPEC-JCS-015": [
+      "pos-05-max-array-elements-4096",
+      "neg-jcs-22-array-elements-4097"
+    ],
+    "SPEC-JCS-016": [
+      "pos-06-max-total-nodes-16384",
+      "neg-jcs-23-total-nodes-16385"
+    ],
+    "SPEC-JCS-017": [
+      "pos-04-max-object-members-1024",
+      "pos-05-max-array-elements-4096",
+      "pos-06-max-total-nodes-16384",
+      "pos-08-max-doc-bytes-1048576",
+      "pos-09-max-ndjson-line-bytes-1048576",
+      "neg-jcs-20-empty-object-depth-65",
+      "neg-jcs-26-doc-bytes-1048577",
+      "neg-jcs-27-ndjson-line-bytes-1048577",
+      "neg-jcs-28-adversarial-escape-flood-65537"
     ],
     "SPEC-SIG-001": [
       "pos-01-nominal-run",
@@ -177,5 +213,6 @@
       "pos-02-full-containment-shadow-and-recovery"
     ]
   },
+  "spec_amendment": "RFC-0001 (v0.1-draft+a1)",
   "spec_version": "acdcr-spec/v0.1-draft"
 }
