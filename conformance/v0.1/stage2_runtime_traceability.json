@@ -1,0 +1,48 @@
+{
+  "all_stage2_requirements_covered": true,
+  "requirement_count": 10,
+  "requirements": {
+    "SPEC-CONT-001": [
+      "stage2::atomic_head_and_hash_chained_signed_ledger_roundtrip",
+      "stage2::tampered_forged_truncated_and_corrupted_state_fail_closed"
+    ],
+    "SPEC-CONT-002": [
+      "stage2::tampered_forged_truncated_and_corrupted_state_fail_closed",
+      "stage2::crashed_running_and_partial_containment_reconstruct_frozen"
+    ],
+    "SPEC-CONT-003": [
+      "stage2::quarantined_restart_blocked_at_broker_and_os_supervisor",
+      "stage2::cold_daemon_and_wsl_cgroup_wipe_restart_persistence"
+    ],
+    "SPEC-CONT-004": [
+      "stage2::expired_and_stale_epoch_leases_fail_closed"
+    ],
+    "SPEC-CONT-005": [
+      "stage2::agent_termination_mid_attack_completes_six_step_containment",
+      "stage2::supervisor_crash_mid_containment_sweeps_orphan_and_locks_frozen"
+    ],
+    "SPEC-SUP-001": [
+      "supervisor_kernel_tests::startup_self_test_fails_closed_on_invalid_cgroup_root",
+      "supervisor_kernel_tests::startup_self_test_fails_closed_on_each_injected_subcheck_fault",
+      "supervisor_kernel_tests::supervisor_parent_cgroup_freeze_netns_seccomp_and_snapshot_end_to_end"
+    ],
+    "SPEC-SUP-002": [
+      "supervisor_kernel_tests::supervisor_parent_cgroup_freeze_netns_seccomp_and_snapshot_end_to_end"
+    ],
+    "SPEC-SUP-003": [
+      "stage2::supervisor_crash_mid_containment_sweeps_orphan_and_locks_frozen"
+    ],
+    "SPEC-SUP-004": [
+      "supervisor_kernel_tests::supervisor_parent_cgroup_freeze_netns_seccomp_and_snapshot_end_to_end",
+      "stage2::agent_termination_mid_attack_completes_six_step_containment"
+    ],
+    "SPEC-SUP-005": [
+      "stage2::forged_expired_wrong_key_and_quarantined_spawn_grants_rejected",
+      "stage2::quarantined_restart_blocked_at_broker_and_os_supervisor"
+    ]
+  },
+  "rfc": "RFC-0003",
+  "spec_document": "specs/v0.1-draft/05-durable-containment-and-os-supervision.md",
+  "spec_version": "acdcr-spec/v0.1-draft",
+  "stage1_frozen_files_untouched": true
+}
