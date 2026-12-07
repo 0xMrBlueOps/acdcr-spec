@@ -1,7 +1,7 @@
 # `acdcr-verify` Offline Verification CLI Specification
 
 **Document ID:** `ACDCR-SPEC-03`  
-**Version:** `v0.1-draft+a1` *(Amended by [`RFC-0001`](../../rfcs/0001-jcs-resource-exhaustion-limits.md))*  
+**Version:** `v0.1-draft+a2` *(Amended by [`RFC-0001`](../../rfcs/0001-jcs-resource-exhaustion-limits.md) and [`RFC-0002`](../../rfcs/0002-regular-file-symlink-policy-and-ndjson-ceiling.md))*  
 **Status:** Normative Specification
 
 ---
@@ -33,9 +33,10 @@ acdcr-verify --bundle <DIR> --trust-store <FILE> [--anchor <FILE>] [--attestatio
 ### `SPEC-CLI-003` — Deterministic Evaluation Pipeline
 To guarantee deterministic exit codes when a bundle contains faults, verifiers **MUST** execute checks in the following strict phase order, halting and returning the corresponding exit code upon the first failure encountered:
 
-1. **Phase A — CLI Arguments & Required File Presence (`Exit 2` / `Exit 14`):**
-   - Validate required CLI arguments (`--bundle`, `--trust-store`). If CLI flags are invalid or `--bundle`, `--bundle/manifest.jcs.json`, `--bundle/events.jcs.ndjson`, `--trust-store`, or an explicitly passed `--attestation` path does not exist / cannot be read, return **`2` (`CLI_USAGE_ERROR`)**.
-   - Locate the chain-head anchor (`--anchor` if provided, else `<bundle>/chain_head.jcs.json`). If the anchor file is missing/unreadable, return **`14` (`ANCHOR_OR_ATTESTATION_MISMATCH`)**.
+1. **Phase A — CLI Arguments, Symlink Rejection & Regular-File Validation (`Exit 2` / `Exit 14`):**
+   - Validate required CLI arguments (`--bundle`, `--trust-store`).
+   - Enforce **`SPEC-CLI-006`** on `--bundle` (must be a real non-symlink directory) and on `--trust-store`, `<bundle>/manifest.jcs.json`, `<bundle>/events.jcs.ndjson`, explicit `--attestation`, and `<bundle>/recovery_attestation.jcs.json` (when any filesystem entry exists at `<bundle>/recovery_attestation.jcs.json` via `lstat`): each **MUST** exist, **MUST NOT** be a symbolic link, and **MUST** be a regular file opened non-blockingly (`O_NOFOLLOW | O_NONBLOCK` + `fstat` `S_ISREG` on POSIX). Any violation returns **`2` (`CLI_USAGE_ERROR`)**.
+   - Locate the chain-head anchor (`--anchor` if provided, else `<bundle>/chain_head.jcs.json`) and validate it under the exact same **`SPEC-CLI-006`** regular-file & no-symlink rules. If missing, unreadable, a symlink, or a non-regular file (directory, FIFO, socket, device), return **`14` (`ANCHOR_OR_ATTESTATION_MISMATCH`)**.
 2. **Phase B — Restricted-JCS Parse, Resource Bounds & Wire-Canonical Verification (`Exit 10`):**
    - In order: `trust_store.jcs.json`, `manifest.jcs.json`, `events.jcs.ndjson` (bounded stream + line-by-line), `chain_head.jcs.json`, and `recovery_attestation.jcs.json` (if present), reading each file via a bounded `LIMIT + 1` byte reader (`SPEC-JCS-012`, `SPEC-JCS-017`). Note that Phase A checks existence/openability of all required files (including `chain_head.jcs.json`) before Phase B parses their contents.
    - Validate `SPEC-JCS-001` through `SPEC-JCS-017` (encoded byte bounds, UTF-8 without BOM, no lone surrogates, permitted types, no floats/exponents/`-0`/leading zeros, safe integer bounds `[-9007199254740991, +9007199254740991]`, decoded string/key byte length `<= 65,536`, NFC strings/keys, no duplicate keys, container depth `<= 64`, object members `<= 1,024`, array elements `<= 4,096`, total AST value nodes `<= 16,384`, iterative non-recursive traversal, no empty/CRLF lines in NDJSON, and exact byte-for-byte wire canonicality). Any failure returns **`10` (`JCS_CANONICALIZATION_ERROR`)**.
@@ -79,3 +80,7 @@ To guarantee deterministic exit codes when a bundle contains faults, verifiers *
 When `--json` is passed, `acdcr-verify` **MUST** write a single Restricted-JCS line terminated by `\n` to `stdout` containing at minimum:
 - On `exit 0`: `{"bundle_id": string, "exit_code": 0, "head_record_hash": hex64, "head_seq": int, "recovery_verified": bool, "run_id": string, "status": "VALID"}`
 - On `exit != 0`: `{"error_code": string, "exit_code": int, "reason": string, "status": "INVALID"}`
+
+### `SPEC-CLI-006` — Regular-File Validation & Terminal Symlink Rejection
+1. **No-Symlink Rule:** `--bundle <DIR>`, `--trust-store <FILE>`, `--anchor <FILE>`, `--attestation <FILE>`, and all bundle-internal artifact paths (`manifest.jcs.json`, `events.jcs.ndjson`, `chain_head.jcs.json`, `recovery_attestation.jcs.json`) **MUST** be inspected without following terminal symbolic links (`lstat` / `symlink_metadata`). Any symbolic link (including broken symlinks at `<bundle>/recovery_attestation.jcs.json`) **MUST** be rejected fail-closed in Phase A (`Exit 2`, or `Exit 14` for the anchor path).
+2. **Regular-File Rule & Non-Blocking Open:** `--bundle <DIR>` **MUST** be a directory (`S_ISDIR`). All artifact inputs **MUST** be regular files (`S_ISREG`); directories, named pipes / FIFOs (`S_ISFIFO`), sockets (`S_ISSOCK`), character devices (`S_ISCHR`), and block devices (`S_ISBLK`) **MUST** be rejected in Phase A without blocking indefinitely. On POSIX platforms, implementations **MUST** open files with `O_RDONLY | O_NOFOLLOW | O_NONBLOCK` and confirm `S_ISREG` via `fstat(fd)` on the opened descriptor prior to reading `LIMIT + 1` bytes.

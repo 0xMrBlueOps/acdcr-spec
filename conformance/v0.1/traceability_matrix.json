@@ -1,6 +1,6 @@
 {
   "all_requirements_covered": true,
-  "requirement_count": 36,
+  "requirement_count": 37,
   "requirements": {
     "SPEC-JCS-001": [
       "pos-01-nominal-run",
@@ -51,7 +51,9 @@
       "neg-jcs-14-wrong-utf16-key-order",
       "neg-jcs-15-noncanonical-escape",
       "neg-jcs-16-extraneous-whitespace",
-      "neg-jcs-17-crlf-ndjson"
+      "neg-jcs-17-crlf-ndjson",
+      "neg-jcs-29-unterminated-ndjson-missing-lf",
+      "neg-jcs-30-unterminated-ndjson-truncated-json"
     ],
     "SPEC-JCS-011": [
       "pos-03-max-depth-64-boundary",
@@ -193,7 +195,8 @@
       "neg-chain-09-negative-seq",
       "neg-sig-01-wrong-domain-for-event-type",
       "neg-anchor-01-missing-anchor",
-      "neg-anchor-05-recovered-missing-external-attestation"
+      "neg-anchor-05-recovered-missing-external-attestation",
+      "neg-cli-02-directory-as-manifest"
     ],
     "SPEC-CLI-004": [
       "pos-01-nominal-run",
@@ -206,13 +209,17 @@
       "neg-schema-02-uppercase-hex",
       "neg-chain-01-empty-events",
       "neg-sig-01-wrong-domain-for-event-type",
-      "neg-anchor-01-missing-anchor"
+      "neg-anchor-01-missing-anchor",
+      "neg-cli-02-directory-as-manifest"
     ],
     "SPEC-CLI-005": [
       "pos-01-nominal-run",
       "pos-02-full-containment-shadow-and-recovery"
+    ],
+    "SPEC-CLI-006": [
+      "neg-cli-02-directory-as-manifest"
     ]
   },
-  "spec_amendment": "RFC-0001 (v0.1-draft+a1)",
+  "spec_amendment": "RFC-0002 (v0.1-draft+a2)",
   "spec_version": "acdcr-spec/v0.1-draft"
 }

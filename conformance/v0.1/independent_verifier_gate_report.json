@@ -1,9 +1,9 @@
 {
-  "spec_amendment": "RFC-0001 (v0.1-draft+a1)",
+  "spec_amendment": "RFC-0002 (v0.1-draft+a2)",
   "spec_version": "acdcr-spec/v0.1-draft",
   "epistemic_scope_notice": "Passing all vectors across the Rust acdcr-verify implementation and the subagent Python verifier proves internal specification-to-verifier consistency within the same authoring environment, NOT external third-party implementability.",
-  "total_vectors": 69,
-  "exact_exit_code_agreements": 69,
+  "total_vectors": 72,
+  "exact_exit_code_agreements": 72,
   "mismatches": [],
   "gate_passed": true,
   "results": [
@@ -485,6 +485,27 @@
     },
     {
       "vector_id": "neg-jcs-28-adversarial-escape-flood-65537",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-cli-02-directory-as-manifest",
+      "expected_exit": 2,
+      "rust_exit": 2,
+      "cleanroom_py_exit": 2,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-29-unterminated-ndjson-missing-lf",
+      "expected_exit": 10,
+      "rust_exit": 10,
+      "cleanroom_py_exit": 10,
+      "exact_exit_code_agreement": true
+    },
+    {
+      "vector_id": "neg-jcs-30-unterminated-ndjson-truncated-json",
       "expected_exit": 10,
       "rust_exit": 10,
       "cleanroom_py_exit": 10,
