@@ -1,0 +1,49 @@
+{
+  "all_stage3_requirements_covered": true,
+  "refusal_matrix_case_count": 15,
+  "requirement_count": 7,
+  "requirements": {
+    "SPEC-REC-002": [
+      "stage3::blind_sign_event_hash_cli_mode_removed_and_refused",
+      "stage3::modified_evidence_bundle_and_non_torndown_bundle_refused_with_zero_stray_out",
+      "stage3::unsealed_or_permissive_seed_custody_refused",
+      "stage3::positive_end_to_end_recovery_and_deterministic_attest_bundle_rerun"
+    ],
+    "SPEC-REC-003": [
+      "stage3::post_taint_baseline_and_forged_first_tainted_seq_refused",
+      "stage3::modified_baseline_blob_and_provenance_meta_refused",
+      "stage3::positive_end_to_end_recovery_and_deterministic_attest_bundle_rerun"
+    ],
+    "SPEC-REC-004": [
+      "stage3::unknown_side_effect_classification_refused",
+      "stage3::missing_and_mismatched_side_effect_ledger_entries_refused",
+      "stage3::failed_or_missing_receipt_compensation_refused",
+      "stage3::positive_end_to_end_recovery_and_deterministic_attest_bundle_rerun"
+    ],
+    "SPEC-REC-005": [
+      "stage3::wrong_key_and_wrong_domain_recovery_signature_refused",
+      "stage3::incorrect_agent_or_reused_runtime_identity_refused",
+      "stage3::modified_evidence_bundle_and_non_torndown_bundle_refused_with_zero_stray_out",
+      "stage3::positive_end_to_end_recovery_and_deterministic_attest_bundle_rerun"
+    ],
+    "SPEC-REC-006": [
+      "stage3::replayed_historical_recovery_authorization_and_attestation_refused",
+      "stage3::reused_recovery_operation_id_refused",
+      "stage3::stale_future_and_nonpositive_fencing_generation_refused"
+    ],
+    "SPEC-REC-007": [
+      "stage3::missing_recovery_attestation_and_authorization_refused",
+      "stage3::non_verifier_direct_recovered_transition_and_broker_release_refused",
+      "stage3::wrong_key_and_wrong_domain_recovery_signature_refused"
+    ],
+    "SPEC-REC-008": [
+      "stage3::missing_quarantined_input_and_post_recovery_ingress_replay_blocked",
+      "stage3::unrevoked_prior_lease_and_ungated_reentry_lease_refused",
+      "stage3::non_verifier_direct_recovered_transition_and_broker_release_refused"
+    ]
+  },
+  "rfc": "RFC-0004",
+  "spec_document": "specs/v0.1-draft/06-independent-recovery-verifier-and-refusal-matrix.md",
+  "spec_version": "acdcr-spec/v0.1-draft",
+  "stage1_and_stage2_frozen_files_untouched": true
+}
