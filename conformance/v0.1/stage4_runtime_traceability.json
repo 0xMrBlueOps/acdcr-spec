@@ -1,0 +1,32 @@
+{
+  "all_stage4_requirements_covered": true,
+  "requirement_count": 6,
+  "requirements": {
+    "SPEC-CUST-001": [
+      "stage4::linux_36_check_multi_uid_pairwise_custody_matrix",
+      "stage4::all_six_domains_reject_symlinks_fifos_permissive_modes_and_wrong_dirs",
+      "stage4::cross_domain_and_cross_generation_seed_reuse_refused"
+    ],
+    "SPEC-CUST-002": [
+      "stage4::honest_local_posix_assurance_tier_and_inflated_hardware_or_offhost_claims_refused"
+    ],
+    "SPEC-CUST-003": [
+      "stage4::signed_custody_registry_monotonic_seq_and_rollback_refusal",
+      "stage4::complete_six_instance_twelve_attribute_inventory_validated"
+    ],
+    "SPEC-CUST-004": [
+      "stage4::wrong_domain_expired_not_yet_valid_and_retired_signing_refused",
+      "stage4::multi_domain_epoch_rotation_preserves_historical_bundles_and_durable_ledger"
+    ],
+    "SPEC-CUST-005": [
+      "stage4::multi_domain_epoch_rotation_preserves_historical_bundles_and_durable_ledger"
+    ],
+    "SPEC-CUST-006": [
+      "stage4::terminal_revoked_state_irreversible_and_blocks_new_evidence_grants_and_recovery"
+    ]
+  },
+  "rfc": "RFC-0005",
+  "spec_document": "specs/v0.1-draft/04-key-custody-and-storage.md",
+  "spec_version": "acdcr-spec/v0.1-draft+a1",
+  "stage1_stage2_and_stage3_frozen_files_untouched": true
+}
