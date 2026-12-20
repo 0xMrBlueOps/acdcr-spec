@@ -16,3 +16,4 @@ Every normative amendment to `acdcr-spec` is published as an explicitly versione
 | [`RFC-0007`](0007-class1-end-to-end-containment-proof.md) | 6 | Class 1 End-to-End Containment Proof | `ACDCR-SPEC-08` | `stage6_runtime_traceability.json` | `Accepted & Verified` |
 | [`RFC-0008`](0008-third-runtime-transport-independence.md) | 7 | Third-Runtime Transport Independence | `ACDCR-SPEC-09` | `stage7_runtime_traceability.json` | `Accepted & Verified` |
 | [`RFC-0009`](0009-class3-cross-plane-telemetry-reconciliation.md) | 8 | Class 3 Cross-Plane Telemetry Reconciliation & Emulation | `ACDCR-SPEC-10` | `stage8_runtime_traceability.json` | `Accepted & Verified` |
+| [`RFC-0010`](0010-live-runtime-streaming-broker-and-class2-persistent-state.md) | V2.0 | Live Runtime Wrapper, Pluggable Streaming Broker & Class 2 Persistent State | `ACDCR-SPEC-11`, `ACDCR-SPEC-12` (`v0.2-draft`) | `conformance/v0.2/` *(Spec-First)* | `Accepted (Spec-First)` |
