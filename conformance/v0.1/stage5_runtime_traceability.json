@@ -1,0 +1,28 @@
+{
+  "all_stage5_requirements_covered": true,
+  "requirement_count": 5,
+  "requirements": {
+    "SPEC-ADAPT-001": [
+      "stage5::hostile_forged_adapter_telemetry_and_flood_64kib_cap_refused"
+    ],
+    "SPEC-ADAPT-002": [
+      "stage5::hostile_forged_adapter_telemetry_and_flood_64kib_cap_refused",
+      "stage5::config_c_adapter_sigkill_mid_attack_preserves_enforcement_without_epipe_stall",
+      "stage5::multi_layer_adapter_ast_proc_eacces_and_audithook_surface_audit"
+    ],
+    "SPEC-ADAPT-003": [
+      "stage5::abc_three_configuration_security_equivalence_matrix"
+    ],
+    "SPEC-ADAPT-004": [
+      "stage5::acdcr_cli_orchestrator_init_run_recover_verify_and_clone_newnet_egress_boundary",
+      "stage5::abc_three_configuration_security_equivalence_matrix"
+    ],
+    "SPEC-ADAPT-005": [
+      "stage5::multi_layer_adapter_ast_proc_eacces_and_audithook_surface_audit"
+    ]
+  },
+  "rfc": "RFC-0006",
+  "spec_document": "specs/v0.1-draft/07-runtime-adapter-independence-and-orchestrator.md",
+  "spec_version": "acdcr-spec/v0.1-draft",
+  "stage1_to_stage4_frozen_files_untouched": true
+}

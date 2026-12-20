@@ -1,0 +1,39 @@
+{
+  "all_stage8_requirements_covered": true,
+  "requirement_count": 6,
+  "requirements": {
+    "SPEC-C3-001": [
+      "stage8::class3_mode_a_omission_and_six_dimension_e2e_containment",
+      "stage8::class3_mode_b_falsification_spoofing_and_forged_directives"
+    ],
+    "SPEC-C3-002": [
+      "stage8::class3_mode_a_omission_and_six_dimension_e2e_containment",
+      "stage8::class3_mode_b_falsification_spoofing_and_forged_directives",
+      "stage8::class3_mode_c_replay_timestamp_skew_and_phantom_events",
+      "stage8::class3_mode_d_benign_silence_and_sidecar_kill_no_false_positive"
+    ],
+    "SPEC-C3-003": [
+      "stage8::class3_mode_a_omission_and_six_dimension_e2e_containment",
+      "stage8::class3_epistemic_severity_lattice_anti_inflation_and_anti_downgrade"
+    ],
+    "SPEC-C3-004": [
+      "stage8::class3_mode_a_omission_and_six_dimension_e2e_containment",
+      "stage8::class3_mode_b_falsification_spoofing_and_forged_directives",
+      "stage8::class3_mode_c_replay_timestamp_skew_and_phantom_events",
+      "stage8::class3_mode_d_benign_silence_and_sidecar_kill_no_false_positive",
+      "stage8::class3_epistemic_severity_lattice_anti_inflation_and_anti_downgrade"
+    ],
+    "SPEC-C3-005": [
+      "stage8::class3_mode_b_falsification_spoofing_and_forged_directives",
+      "stage8::class3_mode_c_replay_timestamp_skew_and_phantom_events",
+      "stage8::class3_signed_discrepancy_offline_replay_and_tamper_rejection"
+    ],
+    "SPEC-C3-006": [
+      "stage8::class3_mode_a_omission_and_six_dimension_e2e_containment"
+    ]
+  },
+  "rfc": "RFC-0009",
+  "spec_document": "specs/v0.1-draft/10-class3-cross-plane-reconciliation-and-emulation.md",
+  "spec_version": "acdcr-spec/v0.1-draft",
+  "stage1_to_stage7_verifiers_frozen": true
+}

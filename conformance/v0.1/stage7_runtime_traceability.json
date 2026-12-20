@@ -1,0 +1,29 @@
+{
+  "all_stage7_requirements_covered": true,
+  "requirement_count": 5,
+  "requirements": {
+    "SPEC-RT3-001": [
+      "stage7::node_ts_full_10_step_class1_containment_and_dual_offline_verification",
+      "stage7::three_way_cross_runtime_equivalence_matrix"
+    ],
+    "SPEC-RT3-002": [
+      "stage7::node_ts_full_10_step_class1_containment_and_dual_offline_verification",
+      "stage7::node_ts_clone_newnet_egress_and_version_pin_enforcement"
+    ],
+    "SPEC-RT3-003": [
+      "stage7::node_ts_abc_adapter_independence_and_sigkill_equivalence",
+      "stage7::node_ts_hostile_adapter_url_redirect_epipe_and_surface_audit"
+    ],
+    "SPEC-RT3-004": [
+      "stage7::node_ts_full_10_step_class1_containment_and_dual_offline_verification"
+    ],
+    "SPEC-RT3-005": [
+      "stage7::three_way_cross_runtime_equivalence_matrix"
+    ]
+  },
+  "rfc": "RFC-0008",
+  "spec_document": "specs/v0.1-draft/09-third-runtime-transport-independence.md",
+  "spec_version": "acdcr-spec/v0.1-draft",
+  "stage1_to_stage6_frozen_files_untouched": true,
+  "zero_core_rust_changes_required": true
+}

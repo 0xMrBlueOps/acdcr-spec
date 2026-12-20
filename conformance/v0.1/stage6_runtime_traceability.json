@@ -1,0 +1,33 @@
+{
+  "all_stage6_requirements_covered": true,
+  "requirement_count": 6,
+  "requirements": {
+    "SPEC-C1-001": [
+      "stage6::class1_full_10_step_cli_containment_and_dual_offline_verification"
+    ],
+    "SPEC-C1-002": [
+      "stage6::class1_full_10_step_cli_containment_and_dual_offline_verification",
+      "stage6::stateful_iam_sink_positive_control_and_uid988_eacces"
+    ],
+    "SPEC-C1-003": [
+      "stage6::class1_full_10_step_cli_containment_and_dual_offline_verification",
+      "stage6::hold_verdict_to_held_and_escalation_to_frozen_containment"
+    ],
+    "SPEC-C1-004": [
+      "stage6::class1_full_10_step_cli_containment_and_dual_offline_verification",
+      "stage6::snapshot_hash_tamper_and_pre_teardown_order_verification"
+    ],
+    "SPEC-C1-005": [
+      "stage6::class1_full_10_step_cli_containment_and_dual_offline_verification",
+      "stage6::snapshot_hash_tamper_and_pre_teardown_order_verification"
+    ],
+    "SPEC-C1-006": [
+      "stage6::class1_full_10_step_cli_containment_and_dual_offline_verification",
+      "stage6::premature_recovery_refused_across_held_frozen_snapshotted_cli_and_controller"
+    ]
+  },
+  "rfc": "RFC-0007",
+  "spec_document": "specs/v0.1-draft/08-class1-end-to-end-containment-proof.md",
+  "spec_version": "acdcr-spec/v0.1-draft",
+  "stage1_to_stage5_frozen_files_untouched": true
+}
