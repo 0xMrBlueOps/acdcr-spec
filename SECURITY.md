@@ -28,7 +28,7 @@ ACDCR provides runtime-independent compromise detection, containment, and verifi
 
 **Do NOT open public issues or pull requests for undisclosed security vulnerabilities.**
 
-Report vulnerabilities privately through GitHub Security Advisories (Private Vulnerability Reporting) or via PGP-encrypted email to `security@acdcr.dev`. Include:
+Report vulnerabilities privately through GitHub Security Advisories only: `https://github.com/0xMrBlueOps/acdcr-spec/security/advisories/new`. Include:
 - Affected specification section(s), requirement ID(s) (e.g., `SPEC-JCS-004`), and version (`v0.1-draft`).
 - Minimal reproducible proof-of-concept input (raw bytes or structured evidence bundle).
 - Expected normative outcome vs. observed parser/verifier behavior.
