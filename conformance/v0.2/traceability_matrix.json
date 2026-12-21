@@ -1,0 +1,153 @@
+{
+  "all_requirements_covered": true,
+  "requirement_count": 22,
+  "requirements": {
+    "SPEC-C2-001": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs",
+      "neg-v2-schema-12-verified-commit-post-tree-hash-mismatch",
+      "neg-v2-schema-14-atomic-discard-modified-lowerdir"
+    ],
+    "SPEC-C2-002": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs"
+    ],
+    "SPEC-C2-003": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "neg-v2-schema-05-mutation-executed-without-allow"
+    ],
+    "SPEC-C2-004": [
+      "pos-v2-01-atomic-discard-class2-taint"
+    ],
+    "SPEC-C2-005": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-03-client-aborted-sse-stream",
+      "pos-v2-04-static-gateway-precheck-refusal",
+      "neg-v2-schema-14-atomic-discard-modified-lowerdir",
+      "neg-v2-schema-17-verified-commit-unresolved-unknown-write"
+    ],
+    "SPEC-C2-006": [
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs",
+      "neg-v2-schema-09-verified-commit-missing-attestation",
+      "neg-v2-schema-10-verified-commit-protected-path-violated",
+      "neg-v2-schema-11-verified-commit-broken-dag-order",
+      "neg-v2-schema-12-verified-commit-post-tree-hash-mismatch",
+      "neg-v2-schema-13-crash-window-dangling-commit-attested",
+      "neg-v2-schema-17-verified-commit-unresolved-unknown-write",
+      "neg-v2-sig-02-broker-signs-workspace-commit-attested"
+    ],
+    "SPEC-STREAM-001": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs"
+    ],
+    "SPEC-STREAM-002": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-03-client-aborted-sse-stream",
+      "pos-v2-04-static-gateway-precheck-refusal",
+      "neg-v2-schema-15-stream-forwarded-exceeds-raw-bytes",
+      "neg-v2-schema-18-stream-complete-mismatched-request-seq"
+    ],
+    "SPEC-STREAM-003": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-04-static-gateway-precheck-refusal",
+      "neg-v2-schema-03-mcp-executed-after-block",
+      "neg-v2-schema-04-mcp-executed-missing-decision-seq",
+      "neg-v2-schema-16-mcp-replayed-allow-different-intent",
+      "neg-v2-sig-01-broker-signs-policy-decision"
+    ],
+    "SPEC-STREAM-004": [
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs",
+      "neg-v2-schema-05-mutation-executed-without-allow",
+      "neg-v2-schema-06-shell-executed-after-hold",
+      "neg-v2-schema-07-shell-executed-missing-supervisor-seq"
+    ],
+    "SPEC-STREAM-005": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "neg-v2-schema-08-ml-channel-attempts-allow"
+    ],
+    "SPEC-V2-ENV-001": [
+      "pos-v2-01-atomic-discard-class2-taint"
+    ],
+    "SPEC-V2-ENV-002": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs",
+      "neg-v2-schema-01-mixed-v01-and-v02-spec-version",
+      "neg-v2-schema-02-v01-manifest-with-v02-record",
+      "neg-v2-sig-01-broker-signs-policy-decision",
+      "neg-v2-sig-02-broker-signs-workspace-commit-attested"
+    ],
+    "SPEC-V2-ENV-003": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs",
+      "neg-v2-chain-01-record-session-id-mismatch",
+      "neg-v2-anchor-03-anchor-session-id-mismatch"
+    ],
+    "SPEC-V2-ENV-004": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs",
+      "pos-v2-03-client-aborted-sse-stream",
+      "neg-v2-blob-01-symlink-blob",
+      "neg-v2-blob-02-non-hex64-filename",
+      "neg-v2-jcs-01-float-in-llm-payload",
+      "neg-v2-jcs-02-nfd-string-in-mutation-path",
+      "neg-v2-jcs-03-non-canonical-key-order",
+      "neg-v2-anchor-01-blob-sha256-mismatch",
+      "neg-v2-anchor-02-missing-declared-blob"
+    ],
+    "SPEC-V2-GATE-001": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs",
+      "pos-v2-03-client-aborted-sse-stream",
+      "pos-v2-04-static-gateway-precheck-refusal",
+      "neg-v2-blob-01-symlink-blob",
+      "neg-v2-blob-02-non-hex64-filename",
+      "neg-v2-jcs-01-float-in-llm-payload",
+      "neg-v2-jcs-02-nfd-string-in-mutation-path",
+      "neg-v2-jcs-03-non-canonical-key-order",
+      "neg-v2-schema-01-mixed-v01-and-v02-spec-version",
+      "neg-v2-schema-02-v01-manifest-with-v02-record",
+      "neg-v2-schema-03-mcp-executed-after-block",
+      "neg-v2-schema-04-mcp-executed-missing-decision-seq",
+      "neg-v2-schema-05-mutation-executed-without-allow",
+      "neg-v2-schema-06-shell-executed-after-hold",
+      "neg-v2-schema-07-shell-executed-missing-supervisor-seq",
+      "neg-v2-schema-08-ml-channel-attempts-allow",
+      "neg-v2-schema-09-verified-commit-missing-attestation",
+      "neg-v2-schema-10-verified-commit-protected-path-violated",
+      "neg-v2-schema-11-verified-commit-broken-dag-order",
+      "neg-v2-schema-12-verified-commit-post-tree-hash-mismatch",
+      "neg-v2-schema-13-crash-window-dangling-commit-attested",
+      "neg-v2-schema-14-atomic-discard-modified-lowerdir",
+      "neg-v2-schema-15-stream-forwarded-exceeds-raw-bytes",
+      "neg-v2-schema-16-mcp-replayed-allow-different-intent",
+      "neg-v2-schema-17-verified-commit-unresolved-unknown-write",
+      "neg-v2-schema-18-stream-complete-mismatched-request-seq",
+      "neg-v2-chain-01-record-session-id-mismatch",
+      "neg-v2-sig-01-broker-signs-policy-decision",
+      "neg-v2-sig-02-broker-signs-workspace-commit-attested",
+      "neg-v2-anchor-01-blob-sha256-mismatch",
+      "neg-v2-anchor-02-missing-declared-blob",
+      "neg-v2-anchor-03-anchor-session-id-mismatch"
+    ],
+    "SPEC-V2-GATE-002": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs"
+    ],
+    "SPEC-V2-GATE-003": [
+      "pos-v2-01-atomic-discard-class2-taint",
+      "pos-v2-02-verified-commit-acyclic-dag-and-blobs"
+    ],
+    "SPEC-WRAP-001": [
+      "pos-v2-01-atomic-discard-class2-taint"
+    ],
+    "SPEC-WRAP-002": [
+      "pos-v2-01-atomic-discard-class2-taint"
+    ],
+    "SPEC-WRAP-003": [
+      "pos-v2-01-atomic-discard-class2-taint"
+    ],
+    "SPEC-WRAP-004": [
+      "pos-v2-01-atomic-discard-class2-taint"
+    ]
+  }
+}

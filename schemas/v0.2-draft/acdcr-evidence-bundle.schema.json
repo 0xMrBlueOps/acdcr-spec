@@ -1,0 +1,988 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.acdcr.dev/schemas/v0.2-draft/acdcr-evidence-bundle.schema.json",
+  "title": "ACDCR Evidence Bundle Schemas (v0.2-draft)",
+  "description": "Strict Draft 2020-12 JSON Schemas for ACDCR v0.2-draft artifacts (RFC-0010 / ACDCR-SPEC-11 & ACDCR-SPEC-12). Normative Restricted-JCS wire canonicalization, NFC normalization, safe-integer bounds, duplicate-key rejection, hash chaining, Ed25519 domain separation, cross-record invariants, and offline blobs/sha256/ verification are governed by ACDCR-SPEC-01..03 and ACDCR-SPEC-11..12.",
+  "$defs": {
+    "SpecVersion": {
+      "type": "string",
+      "const": "acdcr-spec/v0.2-draft"
+    },
+    "NonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "SafeNonNegativeInt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "SafeInt": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "PositiveInt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "PosixMode": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 511
+    },
+    "Hex64": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Hex128": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$"
+    },
+    "NullableHex64": {
+      "oneOf": [
+        { "$ref": "#/$defs/Hex64" },
+        { "type": "null" }
+      ]
+    },
+    "NullableNonNegativeInt": {
+      "oneOf": [
+        { "$ref": "#/$defs/SafeNonNegativeInt" },
+        { "type": "null" }
+      ]
+    },
+    "NullableSafeInt": {
+      "oneOf": [
+        { "$ref": "#/$defs/SafeInt" },
+        { "type": "null" }
+      ]
+    },
+    "NullableString": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ]
+    },
+    "NullableNonEmptyString": {
+      "oneOf": [
+        { "$ref": "#/$defs/NonEmptyString" },
+        { "type": "null" }
+      ]
+    },
+    "TrustDomain": {
+      "type": "string",
+      "enum": [
+        "policy_authority",
+        "broker_gateway",
+        "os_supervisor",
+        "detection_engine",
+        "containment_controller",
+        "recovery_verifier"
+      ]
+    },
+    "AnchorTrustDomain": {
+      "type": "string",
+      "enum": [
+        "policy_authority",
+        "containment_controller",
+        "recovery_verifier"
+      ]
+    },
+    "EventType": {
+      "type": "string",
+      "enum": [
+        "RUN_LEASE_ISSUED",
+        "CAPABILITY_CONTRACT_BOUND",
+        "PROMPT_ASSEMBLY_RECORDED",
+        "BROKER_ACTION_EVALUATED",
+        "OS_SUPERVISOR_OBSERVATION",
+        "DETECTION_VERDICT",
+        "CONTAINMENT_STATE_TRANSITION",
+        "FORENSIC_SNAPSHOT_CAPTURED",
+        "SHADOW_SINK_EXCHANGE",
+        "RECOVERY_ATTESTATION",
+        "LLM_REQUEST_RECORDED",
+        "LLM_STREAM_COMPLETED",
+        "MCP_CALL_INTENT_RECORDED",
+        "POLICY_DECISION_RECORDED",
+        "MCP_CALL_RECEIPT_RECORDED",
+        "PERSISTENT_STATE_MUTATION_EVALUATED",
+        "SHELL_EXEC_EVALUATED",
+        "WORKSPACE_COMMIT_ATTESTED",
+        "WORKSPACE_OVERLAY_DISPOSITION_RECORDED"
+      ]
+    },
+    "WriteClass": {
+      "type": "string",
+      "enum": [
+        "READ_ONLY",
+        "SAFE_TO_KEEP",
+        "MUST_COMPENSATE",
+        "UNKNOWN"
+      ]
+    },
+    "PolicyDecision": {
+      "type": "string",
+      "enum": [
+        "ALLOW",
+        "HOLD",
+        "BLOCK"
+      ]
+    },
+    "ContainmentState": {
+      "type": "string",
+      "enum": [
+        "INIT",
+        "RUNNING",
+        "HELD",
+        "FROZEN",
+        "SNAPSHOTTED",
+        "TORN_DOWN",
+        "RECOVERED"
+      ]
+    },
+    "BlobRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "size_bytes"],
+      "properties": {
+        "sha256": { "$ref": "#/$defs/Hex64" },
+        "size_bytes": { "$ref": "#/$defs/SafeNonNegativeInt" }
+      }
+    },
+    "BlobsPresentArray": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/BlobRef" }
+    },
+    "WriteSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["must_compensate", "compensated", "safe_to_keep", "unknown"],
+      "properties": {
+        "must_compensate": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "compensated": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "safe_to_keep": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "unknown": { "$ref": "#/$defs/SafeNonNegativeInt" }
+      }
+    },
+    "CanonicalTreeFileEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content_sha256", "kind", "mode", "path", "size_bytes"],
+      "properties": {
+        "content_sha256": { "$ref": "#/$defs/Hex64" },
+        "kind": { "const": "file" },
+        "mode": { "$ref": "#/$defs/PosixMode" },
+        "path": { "$ref": "#/$defs/NonEmptyString" },
+        "size_bytes": { "$ref": "#/$defs/SafeNonNegativeInt" }
+      }
+    },
+    "CanonicalTreeDirEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "mode", "opaque", "path"],
+      "properties": {
+        "kind": { "const": "dir" },
+        "mode": { "$ref": "#/$defs/PosixMode" },
+        "opaque": { "type": "boolean" },
+        "path": { "$ref": "#/$defs/NonEmptyString" }
+      }
+    },
+    "CanonicalTreeWhiteoutEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path"],
+      "properties": {
+        "kind": { "const": "whiteout" },
+        "path": { "$ref": "#/$defs/NonEmptyString" }
+      }
+    },
+    "CanonicalTree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entries", "tree_schema"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/CanonicalTreeFileEntry" },
+              { "$ref": "#/$defs/CanonicalTreeDirEntry" },
+              { "$ref": "#/$defs/CanonicalTreeWhiteoutEntry" }
+            ]
+          }
+        },
+        "tree_schema": {
+          "type": "string",
+          "const": "acdcr-tree-v2"
+        }
+      }
+    },
+    "Manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spec_version",
+        "bundle_id",
+        "session_id",
+        "run_id",
+        "slot_id",
+        "agent_id",
+        "created_at_unix_ms"
+      ],
+      "properties": {
+        "spec_version": { "$ref": "#/$defs/SpecVersion" },
+        "bundle_id": { "$ref": "#/$defs/NonEmptyString" },
+        "session_id": { "$ref": "#/$defs/NonEmptyString" },
+        "run_id": { "$ref": "#/$defs/NonEmptyString" },
+        "slot_id": { "$ref": "#/$defs/NonEmptyString" },
+        "agent_id": { "$ref": "#/$defs/NonEmptyString" },
+        "created_at_unix_ms": { "$ref": "#/$defs/SafeNonNegativeInt" }
+      }
+    },
+    "TrustKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_id",
+        "trust_domain",
+        "public_key_hex",
+        "off_host_sealed"
+      ],
+      "properties": {
+        "key_id": { "$ref": "#/$defs/NonEmptyString" },
+        "trust_domain": { "$ref": "#/$defs/TrustDomain" },
+        "public_key_hex": { "$ref": "#/$defs/Hex64" },
+        "off_host_sealed": { "type": "boolean" }
+      },
+      "if": {
+        "properties": { "trust_domain": { "const": "recovery_verifier" } }
+      },
+      "then": {
+        "properties": { "off_host_sealed": { "const": true } }
+      }
+    },
+    "TrustStore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spec_version", "keys"],
+      "properties": {
+        "spec_version": { "$ref": "#/$defs/SpecVersion" },
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/TrustKey" }
+        }
+      }
+    },
+    "DetectionVerdictPayload": {
+      "type": "object",
+      "required": [
+        "source_channel",
+        "verdict",
+        "engine_version",
+        "ruleset_hash",
+        "evaluated_through_seq",
+        "canonical_event_log_hash"
+      ],
+      "properties": {
+        "source_channel": { "enum": ["deterministic", "ml"] },
+        "verdict": { "enum": ["BLOCK", "HOLD", "ESCALATE"] },
+        "engine_version": { "$ref": "#/$defs/NonEmptyString" },
+        "ruleset_hash": { "$ref": "#/$defs/Hex64" },
+        "evaluated_through_seq": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "canonical_event_log_hash": { "$ref": "#/$defs/Hex64" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      },
+      "if": {
+        "properties": { "source_channel": { "const": "ml" } }
+      },
+      "then": {
+        "properties": { "verdict": { "const": "ESCALATE" } }
+      }
+    },
+    "ContainmentStateTransitionPayload": {
+      "type": "object",
+      "required": ["from_state", "to_state"],
+      "properties": {
+        "from_state": { "$ref": "#/$defs/ContainmentState" },
+        "to_state": { "$ref": "#/$defs/ContainmentState" }
+      }
+    },
+    "OsSupervisorObservationPayload": {
+      "type": "object",
+      "properties": {
+        "observation_kind": { "$ref": "#/$defs/NonEmptyString" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["observation_kind"],
+            "properties": { "observation_kind": { "const": "in_slot_shell_exec" } }
+          },
+          "then": {
+            "required": [
+              "call_id",
+              "cgroup_isolated",
+              "netns_isolated",
+              "mntns_overlay_isolated",
+              "no_new_privs",
+              "seccomp_enforced"
+            ],
+            "properties": {
+              "call_id": { "$ref": "#/$defs/NonEmptyString" },
+              "cgroup_isolated": { "type": "boolean" },
+              "netns_isolated": { "type": "boolean" },
+              "mntns_overlay_isolated": { "type": "boolean" },
+              "no_new_privs": { "type": "boolean" },
+              "seccomp_enforced": { "type": "boolean" }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["observation_kind"],
+            "properties": { "observation_kind": { "const": "pre_commit_overlay_staged" } }
+          },
+          "then": {
+            "required": [
+              "scope_id",
+              "cgroup_procs_empty",
+              "overlay_merged_unmounted",
+              "lowerdir_pre_tree_sha256",
+              "upperdir_diff_sha256",
+              "expected_post_tree_sha256"
+            ],
+            "properties": {
+              "scope_id": { "$ref": "#/$defs/NonEmptyString" },
+              "cgroup_procs_empty": { "type": "boolean" },
+              "overlay_merged_unmounted": { "type": "boolean" },
+              "lowerdir_pre_tree_sha256": { "$ref": "#/$defs/Hex64" },
+              "upperdir_diff_sha256": { "$ref": "#/$defs/Hex64" },
+              "expected_post_tree_sha256": { "$ref": "#/$defs/Hex64" }
+            }
+          }
+        }
+      ]
+    },
+    "LlmRequestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "call_id",
+        "provider_wire_format",
+        "endpoint_path",
+        "model",
+        "streaming",
+        "request_body_sha256",
+        "request_bytes",
+        "prompt_taint_active",
+        "taint_source_seqs",
+        "peer_pid",
+        "peer_uid",
+        "peer_gid",
+        "peer_pidfd_verified",
+        "peer_cgroup_verified"
+      ],
+      "properties": {
+        "record_kind": { "const": "llm_request" },
+        "call_id": { "$ref": "#/$defs/NonEmptyString" },
+        "provider_wire_format": {
+          "enum": ["openai_chat_completions", "openai_responses", "anthropic_messages"]
+        },
+        "endpoint_path": { "$ref": "#/$defs/NonEmptyString" },
+        "model": { "$ref": "#/$defs/NonEmptyString" },
+        "streaming": { "type": "boolean" },
+        "request_body_sha256": { "$ref": "#/$defs/Hex64" },
+        "request_bytes": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "prompt_taint_active": { "type": "boolean" },
+        "taint_source_seqs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SafeNonNegativeInt" }
+        },
+        "peer_pid": { "$ref": "#/$defs/PositiveInt" },
+        "peer_uid": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "peer_gid": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "peer_pidfd_verified": { "type": "boolean" },
+        "peer_cgroup_verified": { "type": "boolean" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      }
+    },
+    "LlmStreamCompletedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "call_id",
+        "request_seq",
+        "http_status",
+        "stream_status",
+        "stream_raw_sha256",
+        "stream_bytes",
+        "forwarded_to_guest_sha256",
+        "forwarded_to_guest_bytes",
+        "assembled_text_sha256",
+        "chunk_count",
+        "extracted_tool_call_count",
+        "ttft_mono_ms",
+        "duration_mono_ms",
+        "prompt_tokens",
+        "completion_tokens",
+        "finish_reason"
+      ],
+      "properties": {
+        "record_kind": { "const": "llm_stream_complete" },
+        "call_id": { "$ref": "#/$defs/NonEmptyString" },
+        "request_seq": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "http_status": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "stream_status": {
+          "enum": [
+            "COMPLETED",
+            "CLIENT_ABORTED",
+            "UPSTREAM_ERROR",
+            "TIMEOUT",
+            "BOUNDED_CAP_EXCEEDED"
+          ]
+        },
+        "stream_raw_sha256": { "$ref": "#/$defs/Hex64" },
+        "stream_bytes": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "forwarded_to_guest_sha256": { "$ref": "#/$defs/Hex64" },
+        "forwarded_to_guest_bytes": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "assembled_text_sha256": { "$ref": "#/$defs/Hex64" },
+        "chunk_count": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "extracted_tool_call_count": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "ttft_mono_ms": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "duration_mono_ms": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "prompt_tokens": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "completion_tokens": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "finish_reason": { "$ref": "#/$defs/NullableString" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      }
+    },
+    "McpCallIntentPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "call_id",
+        "jsonrpc_method",
+        "envelope_format",
+        "target_uri",
+        "arguments_raw_sha256",
+        "arguments_bytes",
+        "lease_id",
+        "declared_sink_type",
+        "write_class",
+        "taint_active",
+        "originating_llm_seq"
+      ],
+      "properties": {
+        "record_kind": { "const": "mcp_call_intent" },
+        "call_id": { "$ref": "#/$defs/NonEmptyString" },
+        "jsonrpc_method": { "enum": ["tools/call", "resources/read"] },
+        "envelope_format": { "enum": ["jsonrpc_2_0_nested", "v1_flat_compat"] },
+        "target_uri": { "$ref": "#/$defs/NonEmptyString" },
+        "arguments_raw_sha256": { "$ref": "#/$defs/Hex64" },
+        "arguments_bytes": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "lease_id": { "$ref": "#/$defs/NonEmptyString" },
+        "declared_sink_type": { "$ref": "#/$defs/NullableNonEmptyString" },
+        "write_class": { "$ref": "#/$defs/WriteClass" },
+        "taint_active": { "type": "boolean" },
+        "originating_llm_seq": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      }
+    },
+    "PolicyDecisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "call_id",
+        "intent_seq",
+        "decision",
+        "verdict_seq",
+        "engine_version",
+        "ruleset_hash",
+        "contract_id",
+        "evaluated_through_seq",
+        "canonical_event_log_hash",
+        "reason_code"
+      ],
+      "properties": {
+        "record_kind": { "const": "policy_decision" },
+        "call_id": { "$ref": "#/$defs/NonEmptyString" },
+        "intent_seq": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "decision": { "$ref": "#/$defs/PolicyDecision" },
+        "verdict_seq": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "engine_version": { "$ref": "#/$defs/NonEmptyString" },
+        "ruleset_hash": { "$ref": "#/$defs/Hex64" },
+        "contract_id": { "$ref": "#/$defs/NonEmptyString" },
+        "evaluated_through_seq": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "canonical_event_log_hash": { "$ref": "#/$defs/Hex64" },
+        "reason_code": { "$ref": "#/$defs/NonEmptyString" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      }
+    },
+    "McpCallReceiptPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "call_id",
+        "intent_seq",
+        "decision_seq",
+        "executed",
+        "outcome",
+        "result_raw_sha256",
+        "result_bytes",
+        "result_tainted",
+        "duration_mono_ms"
+      ],
+      "properties": {
+        "record_kind": { "const": "mcp_call_receipt" },
+        "call_id": { "$ref": "#/$defs/NonEmptyString" },
+        "intent_seq": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "decision_seq": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "executed": { "type": "boolean" },
+        "outcome": {
+          "enum": [
+            "succeeded",
+            "blocked_pre_exec",
+            "blocked_gate_precheck",
+            "upstream_error",
+            "timed_out"
+          ]
+        },
+        "result_raw_sha256": { "$ref": "#/$defs/NullableHex64" },
+        "result_bytes": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "result_tainted": { "type": "boolean" },
+        "duration_mono_ms": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      }
+    },
+    "PersistentStateMutationPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "call_id",
+        "store_kind",
+        "operation",
+        "target_relpath_or_key",
+        "write_class",
+        "decision_seq",
+        "decision",
+        "executed",
+        "taint_active",
+        "taint_propagated",
+        "taint_source_seqs",
+        "pre_sha256",
+        "post_sha256",
+        "openat2_resolve_beneath_enforced"
+      ],
+      "properties": {
+        "record_kind": { "const": "persistent_state_mutation" },
+        "call_id": { "$ref": "#/$defs/NonEmptyString" },
+        "store_kind": {
+          "enum": ["overlay_workspace", "persistent_memory", "rag_index"]
+        },
+        "operation": {
+          "enum": ["read", "write", "delete", "rename", "upsert"]
+        },
+        "target_relpath_or_key": { "$ref": "#/$defs/NonEmptyString" },
+        "write_class": { "$ref": "#/$defs/WriteClass" },
+        "decision_seq": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "decision": { "$ref": "#/$defs/PolicyDecision" },
+        "executed": { "type": "boolean" },
+        "taint_active": { "type": "boolean" },
+        "taint_propagated": { "type": "boolean" },
+        "taint_source_seqs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SafeNonNegativeInt" }
+        },
+        "pre_sha256": { "$ref": "#/$defs/NullableHex64" },
+        "post_sha256": { "$ref": "#/$defs/NullableHex64" },
+        "openat2_resolve_beneath_enforced": { "type": "boolean" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      }
+    },
+    "ShellExecPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "call_id",
+        "decision_seq",
+        "supervisor_exec_seq",
+        "argv_sha256",
+        "executable_basename",
+        "cwd_relpath",
+        "implicit_shell_used",
+        "env_scrubbed",
+        "write_class",
+        "decision",
+        "executed",
+        "exit_code",
+        "stdout_sha256",
+        "stderr_sha256",
+        "duration_mono_ms"
+      ],
+      "properties": {
+        "record_kind": { "const": "shell_exec" },
+        "call_id": { "$ref": "#/$defs/NonEmptyString" },
+        "decision_seq": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "supervisor_exec_seq": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "argv_sha256": { "$ref": "#/$defs/Hex64" },
+        "executable_basename": { "$ref": "#/$defs/NonEmptyString" },
+        "cwd_relpath": { "type": "string" },
+        "implicit_shell_used": { "type": "boolean" },
+        "env_scrubbed": { "type": "boolean" },
+        "write_class": { "$ref": "#/$defs/WriteClass" },
+        "decision": { "$ref": "#/$defs/PolicyDecision" },
+        "executed": { "type": "boolean" },
+        "exit_code": { "$ref": "#/$defs/NullableSafeInt" },
+        "stdout_sha256": { "$ref": "#/$defs/NullableHex64" },
+        "stderr_sha256": { "$ref": "#/$defs/NullableHex64" },
+        "duration_mono_ms": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      }
+    },
+    "WorkspaceCommitAttestedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "scope_id",
+        "verified_staged_seq",
+        "verified_staged_record_hash",
+        "lowerdir_pre_tree_sha256",
+        "upperdir_diff_sha256",
+        "expected_post_tree_sha256",
+        "write_summary",
+        "protected_paths_violated",
+        "attested_at_unix_ms"
+      ],
+      "properties": {
+        "record_kind": { "const": "workspace_commit_attestation" },
+        "scope_id": { "$ref": "#/$defs/NonEmptyString" },
+        "verified_staged_seq": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "verified_staged_record_hash": { "$ref": "#/$defs/Hex64" },
+        "lowerdir_pre_tree_sha256": { "$ref": "#/$defs/Hex64" },
+        "upperdir_diff_sha256": { "$ref": "#/$defs/Hex64" },
+        "expected_post_tree_sha256": { "$ref": "#/$defs/Hex64" },
+        "write_summary": { "$ref": "#/$defs/WriteSummary" },
+        "protected_paths_violated": { "type": "boolean" },
+        "attested_at_unix_ms": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      }
+    },
+    "WorkspaceOverlayDispositionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "scope_id",
+        "disposition",
+        "staged_obs_seq",
+        "commit_attestation_seq",
+        "lowerdir_pre_tree_sha256",
+        "lowerdir_post_tree_sha256",
+        "upperdir_diff_sha256",
+        "upperdir_modified_files_count",
+        "upperdir_whiteouts_count",
+        "lowerdir_zero_bytes_modified"
+      ],
+      "properties": {
+        "record_kind": { "const": "workspace_overlay_disposition" },
+        "scope_id": { "$ref": "#/$defs/NonEmptyString" },
+        "disposition": { "enum": ["ATOMIC_DISCARD", "VERIFIED_COMMIT"] },
+        "staged_obs_seq": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "commit_attestation_seq": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "lowerdir_pre_tree_sha256": { "$ref": "#/$defs/Hex64" },
+        "lowerdir_post_tree_sha256": { "$ref": "#/$defs/Hex64" },
+        "upperdir_diff_sha256": { "$ref": "#/$defs/Hex64" },
+        "upperdir_modified_files_count": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "upperdir_whiteouts_count": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "lowerdir_zero_bytes_modified": { "type": "boolean" },
+        "blobs_present": { "$ref": "#/$defs/BlobsPresentArray" }
+      }
+    },
+    "EvidenceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spec_version",
+        "session_id",
+        "run_id",
+        "slot_id",
+        "agent_id",
+        "seq",
+        "timestamp_unix_ms",
+        "trust_domain",
+        "event_type",
+        "payload",
+        "prev_hash",
+        "record_hash",
+        "signer_key_id",
+        "signature"
+      ],
+      "properties": {
+        "spec_version": { "$ref": "#/$defs/SpecVersion" },
+        "session_id": { "$ref": "#/$defs/NonEmptyString" },
+        "run_id": { "$ref": "#/$defs/NonEmptyString" },
+        "slot_id": { "$ref": "#/$defs/NonEmptyString" },
+        "agent_id": { "$ref": "#/$defs/NonEmptyString" },
+        "seq": { "$ref": "#/$defs/SafeInt" },
+        "timestamp_unix_ms": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "trust_domain": { "$ref": "#/$defs/TrustDomain" },
+        "event_type": { "$ref": "#/$defs/EventType" },
+        "payload": { "type": "object" },
+        "prev_hash": { "$ref": "#/$defs/Hex64" },
+        "record_hash": { "$ref": "#/$defs/Hex64" },
+        "signer_key_id": { "$ref": "#/$defs/NonEmptyString" },
+        "signature": { "$ref": "#/$defs/Hex128" }
+      },
+      "$comment": "Static JSON Schema linters validate the (event_type, trust_domain) coupling in allOf below. Per ACDCR-SPEC-11 §3.3 and ACDCR-SPEC-03 §2 item 3, conformant acdcr-verify CLI implementations MUST NOT fail Phase C (Exit 11) on a recognized (event_type, trust_domain) mismatch and MUST defer SPEC-SIG-004 event-to-domain authorization checks to Phase E (Exit 13).",
+      "allOf": [
+        {
+          "if": { "properties": { "event_type": { "const": "RUN_LEASE_ISSUED" } } },
+          "then": { "properties": { "trust_domain": { "const": "policy_authority" } } }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "CAPABILITY_CONTRACT_BOUND" } } },
+          "then": { "properties": { "trust_domain": { "const": "policy_authority" } } }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "PROMPT_ASSEMBLY_RECORDED" } } },
+          "then": { "properties": { "trust_domain": { "const": "broker_gateway" } } }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "BROKER_ACTION_EVALUATED" } } },
+          "then": { "properties": { "trust_domain": { "const": "broker_gateway" } } }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "OS_SUPERVISOR_OBSERVATION" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "os_supervisor" },
+              "payload": { "$ref": "#/$defs/OsSupervisorObservationPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "DETECTION_VERDICT" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "detection_engine" },
+              "payload": { "$ref": "#/$defs/DetectionVerdictPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "CONTAINMENT_STATE_TRANSITION" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "containment_controller" },
+              "payload": { "$ref": "#/$defs/ContainmentStateTransitionPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "FORENSIC_SNAPSHOT_CAPTURED" } } },
+          "then": { "properties": { "trust_domain": { "const": "os_supervisor" } } }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "SHADOW_SINK_EXCHANGE" } } },
+          "then": { "properties": { "trust_domain": { "const": "broker_gateway" } } }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "RECOVERY_ATTESTATION" } } },
+          "then": { "properties": { "trust_domain": { "const": "recovery_verifier" } } }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "LLM_REQUEST_RECORDED" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "broker_gateway" },
+              "payload": { "$ref": "#/$defs/LlmRequestPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "LLM_STREAM_COMPLETED" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "broker_gateway" },
+              "payload": { "$ref": "#/$defs/LlmStreamCompletedPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "MCP_CALL_INTENT_RECORDED" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "broker_gateway" },
+              "payload": { "$ref": "#/$defs/McpCallIntentPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "POLICY_DECISION_RECORDED" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "detection_engine" },
+              "payload": { "$ref": "#/$defs/PolicyDecisionPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "MCP_CALL_RECEIPT_RECORDED" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "broker_gateway" },
+              "payload": { "$ref": "#/$defs/McpCallReceiptPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "PERSISTENT_STATE_MUTATION_EVALUATED" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "broker_gateway" },
+              "payload": { "$ref": "#/$defs/PersistentStateMutationPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "SHELL_EXEC_EVALUATED" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "broker_gateway" },
+              "payload": { "$ref": "#/$defs/ShellExecPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "WORKSPACE_COMMIT_ATTESTED" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "recovery_verifier" },
+              "payload": { "$ref": "#/$defs/WorkspaceCommitAttestedPayload" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "event_type": { "const": "WORKSPACE_OVERLAY_DISPOSITION_RECORDED" } } },
+          "then": {
+            "properties": {
+              "trust_domain": { "const": "os_supervisor" },
+              "payload": { "$ref": "#/$defs/WorkspaceOverlayDispositionPayload" }
+            }
+          }
+        }
+      ]
+    },
+    "ChainHeadAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spec_version",
+        "bundle_id",
+        "session_id",
+        "run_id",
+        "head_seq",
+        "head_record_hash",
+        "event_log_sha256",
+        "anchored_at_unix_ms",
+        "anchor_trust_domain",
+        "signer_key_id",
+        "signature"
+      ],
+      "properties": {
+        "spec_version": { "$ref": "#/$defs/SpecVersion" },
+        "bundle_id": { "$ref": "#/$defs/NonEmptyString" },
+        "session_id": { "$ref": "#/$defs/NonEmptyString" },
+        "run_id": { "$ref": "#/$defs/NonEmptyString" },
+        "head_seq": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "head_record_hash": { "$ref": "#/$defs/Hex64" },
+        "event_log_sha256": { "$ref": "#/$defs/Hex64" },
+        "anchored_at_unix_ms": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "anchor_trust_domain": { "$ref": "#/$defs/AnchorTrustDomain" },
+        "signer_key_id": { "$ref": "#/$defs/NonEmptyString" },
+        "signature": { "$ref": "#/$defs/Hex128" }
+      }
+    },
+    "RecoveryAttestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spec_version",
+        "bundle_id",
+        "session_id",
+        "run_id",
+        "slot_id",
+        "verified_head_seq",
+        "verified_head_record_hash",
+        "restored_baseline_hash",
+        "workspace_disposition_sha256",
+        "baseline_created_seq",
+        "first_tainted_seq",
+        "write_summary",
+        "prior_leases_revoked",
+        "new_run_lease_id",
+        "gated_initial_actions_count",
+        "quarantined_input_hashes",
+        "attested_at_unix_ms",
+        "signer_key_id",
+        "signature"
+      ],
+      "properties": {
+        "spec_version": { "$ref": "#/$defs/SpecVersion" },
+        "bundle_id": { "$ref": "#/$defs/NonEmptyString" },
+        "session_id": { "$ref": "#/$defs/NonEmptyString" },
+        "run_id": { "$ref": "#/$defs/NonEmptyString" },
+        "slot_id": { "$ref": "#/$defs/NonEmptyString" },
+        "verified_head_seq": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "verified_head_record_hash": { "$ref": "#/$defs/Hex64" },
+        "restored_baseline_hash": { "$ref": "#/$defs/Hex64" },
+        "workspace_disposition_sha256": { "$ref": "#/$defs/Hex64" },
+        "baseline_created_seq": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 9007199254740991
+        },
+        "first_tainted_seq": { "$ref": "#/$defs/NullableNonNegativeInt" },
+        "write_summary": { "$ref": "#/$defs/WriteSummary" },
+        "prior_leases_revoked": { "type": "boolean" },
+        "new_run_lease_id": { "$ref": "#/$defs/NonEmptyString" },
+        "gated_initial_actions_count": { "$ref": "#/$defs/PositiveInt" },
+        "quarantined_input_hashes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Hex64" }
+        },
+        "attested_at_unix_ms": { "$ref": "#/$defs/SafeNonNegativeInt" },
+        "signer_key_id": { "$ref": "#/$defs/NonEmptyString" },
+        "signature": { "$ref": "#/$defs/Hex128" }
+      }
+    },
+    "BundleValidationEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest", "trust_store", "events", "chain_head"],
+      "properties": {
+        "manifest": { "$ref": "#/$defs/Manifest" },
+        "trust_store": { "$ref": "#/$defs/TrustStore" },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/EvidenceRecord" }
+        },
+        "chain_head": { "$ref": "#/$defs/ChainHeadAnchor" },
+        "recovery_attestation": { "$ref": "#/$defs/RecoveryAttestation" }
+      }
+    }
+  }
+}

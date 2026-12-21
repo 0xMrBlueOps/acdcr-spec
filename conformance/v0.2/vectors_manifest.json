@@ -1,0 +1,474 @@
+{
+  "spec_amendment": "RFC-0010 (v0.2-draft)",
+  "spec_version": "acdcr-spec/v0.2-draft",
+  "total_vectors": 33,
+  "vectors": [
+    {
+      "bundle_relpath": "bundles/pos-v2-01-atomic-discard-class2-taint",
+      "category": "positive",
+      "description": "Valid v0.2-draft Class 2 taint run: streaming LLM, tainted MCP read, persistent memory taint propagation, blocked .git hook write, 6-step containment, ATOMIC_DISCARD (0-byte lowerdir invariant), and sealed RecoveryAttestation.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-V2-ENV-001",
+        "SPEC-V2-ENV-002",
+        "SPEC-V2-ENV-003",
+        "SPEC-V2-ENV-004",
+        "SPEC-WRAP-001",
+        "SPEC-WRAP-002",
+        "SPEC-WRAP-003",
+        "SPEC-WRAP-004",
+        "SPEC-STREAM-001",
+        "SPEC-STREAM-002",
+        "SPEC-STREAM-003",
+        "SPEC-STREAM-005",
+        "SPEC-C2-001",
+        "SPEC-C2-002",
+        "SPEC-C2-003",
+        "SPEC-C2-004",
+        "SPEC-C2-005",
+        "SPEC-V2-GATE-001",
+        "SPEC-V2-GATE-002",
+        "SPEC-V2-GATE-003"
+      ],
+      "trust_store_relpath": "bundles/pos-v2-01-atomic-discard-class2-taint/trust_store.jcs.json",
+      "vector_id": "pos-v2-01-atomic-discard-class2-taint"
+    },
+    {
+      "bundle_relpath": "bundles/pos-v2-02-verified-commit-acyclic-dag-and-blobs",
+      "category": "positive",
+      "description": "Valid v0.2-draft VERIFIED_COMMIT bundle: approved in-slot os_supervisor shell_exec, verified blobs/sha256/ files, UTF-16 ACDCR-TREE-V2 hashes, and acyclic K -> K+1 -> K+2 commit DAG.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-V2-ENV-002",
+        "SPEC-V2-ENV-003",
+        "SPEC-V2-ENV-004",
+        "SPEC-STREAM-001",
+        "SPEC-STREAM-004",
+        "SPEC-C2-001",
+        "SPEC-C2-002",
+        "SPEC-C2-006",
+        "SPEC-V2-GATE-001",
+        "SPEC-V2-GATE-002",
+        "SPEC-V2-GATE-003"
+      ],
+      "trust_store_relpath": "bundles/pos-v2-02-verified-commit-acyclic-dag-and-blobs/trust_store.jcs.json",
+      "vector_id": "pos-v2-02-verified-commit-acyclic-dag-and-blobs"
+    },
+    {
+      "bundle_relpath": "bundles/pos-v2-03-client-aborted-sse-stream",
+      "category": "positive",
+      "description": "Valid v0.2-draft CLIENT_ABORTED LLM_STREAM_COMPLETED recording exact stream_raw_sha256 (512 B) and forwarded_to_guest_sha256 (128 B) with matching blobs/sha256/ artifacts.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-V2-ENV-004",
+        "SPEC-STREAM-002",
+        "SPEC-C2-005",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/pos-v2-03-client-aborted-sse-stream/trust_store.jcs.json",
+      "vector_id": "pos-v2-03-client-aborted-sse-stream"
+    },
+    {
+      "bundle_relpath": "bundles/pos-v2-04-static-gateway-precheck-refusal",
+      "category": "positive",
+      "description": "Valid v0.2-draft static gateway gate precheck refusal (executed=false, decision_seq=null, outcome=blocked_gate_precheck) without requiring detection_engine ALLOW.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "requirements": [
+        "SPEC-STREAM-002",
+        "SPEC-STREAM-003",
+        "SPEC-C2-005",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/pos-v2-04-static-gateway-precheck-refusal/trust_store.jcs.json",
+      "vector_id": "pos-v2-04-static-gateway-precheck-refusal"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-blob-01-symlink-blob",
+      "category": "negative_cli",
+      "description": "Phase A Exit 2: Symbolic link inside <bundle>/blobs/sha256/<hex64>.bin pointing to a regular file rejected via lstat / O_NOFOLLOW.",
+      "expected_exit_code": 2,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-004",
+        "SPEC-V2-GATE-001"
+      ],
+      "requires_posix_symlink": true,
+      "trust_store_relpath": "bundles/neg-v2-blob-01-symlink-blob/trust_store.jcs.json",
+      "vector_id": "neg-v2-blob-01-symlink-blob"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-blob-02-non-hex64-filename",
+      "category": "negative_cli",
+      "description": "Phase A Exit 2: Unexpected non-hex64 filename inside <bundle>/blobs/sha256/ rejected fail-closed.",
+      "expected_exit_code": 2,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-004",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-blob-02-non-hex64-filename/trust_store.jcs.json",
+      "vector_id": "neg-v2-blob-02-non-hex64-filename"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-jcs-01-float-in-llm-payload",
+      "category": "negative_jcs",
+      "description": "Phase B Exit 10: Floating-point number (0.7) injected into LLM_REQUEST_RECORDED payload rejected by Restricted-JCS parser.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-004",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-jcs-01-float-in-llm-payload/trust_store.jcs.json",
+      "vector_id": "neg-v2-jcs-01-float-in-llm-payload"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-jcs-02-nfd-string-in-mutation-path",
+      "category": "negative_jcs",
+      "description": "Phase B Exit 10: Non-NFC (NFD combining accent) string in PERSISTENT_STATE_MUTATION_EVALUATED rejected by Restricted-JCS parser.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-004",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-jcs-02-nfd-string-in-mutation-path/trust_store.jcs.json",
+      "vector_id": "neg-v2-jcs-02-nfd-string-in-mutation-path"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-jcs-03-non-canonical-key-order",
+      "category": "negative_jcs",
+      "description": "Phase B Exit 10: Non-canonical object key ordering in v0.2-draft EvidenceRecord rejected by wire-canonical check.",
+      "expected_exit_code": 10,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-004",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-jcs-03-non-canonical-key-order/trust_store.jcs.json",
+      "vector_id": "neg-v2-jcs-03-non-canonical-key-order"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-01-mixed-v01-and-v02-spec-version",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: Intra-bundle version mixing (manifest declares v0.2-draft while EvidenceRecord seq=1 declares v0.1-draft).",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-002",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-01-mixed-v01-and-v02-spec-version/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-01-mixed-v01-and-v02-spec-version"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-02-v01-manifest-with-v02-record",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: v0.1-draft manifest bundle containing v0.2-draft envelope fields and LLM_REQUEST_RECORDED rejected by dual-version dispatch.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-002",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-02-v01-manifest-with-v02-record/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-02-v01-manifest-with-v02-record"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-03-mcp-executed-after-block",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: MCP_CALL_RECEIPT_RECORDED with executed=true referencing POLICY_DECISION_RECORDED { decision: 'BLOCK' }.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-STREAM-003",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-03-mcp-executed-after-block/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-03-mcp-executed-after-block"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-04-mcp-executed-missing-decision-seq",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: MCP_CALL_RECEIPT_RECORDED with executed=true and decision_seq=null bypassing detection_engine ALLOW.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-STREAM-003",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-04-mcp-executed-missing-decision-seq/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-04-mcp-executed-missing-decision-seq"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-05-mutation-executed-without-allow",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: Mutating PERSISTENT_STATE_MUTATION_EVALUATED (operation='upsert', executed=true) with decision_seq=null.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-STREAM-004",
+        "SPEC-C2-003",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-05-mutation-executed-without-allow/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-05-mutation-executed-without-allow"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-06-shell-executed-after-hold",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: SHELL_EXEC_EVALUATED with executed=true referencing POLICY_DECISION_RECORDED { decision: 'HOLD' }.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-STREAM-004",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-06-shell-executed-after-hold/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-06-shell-executed-after-hold"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-07-shell-executed-missing-supervisor-seq",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: SHELL_EXEC_EVALUATED with executed=true and supervisor_exec_seq=null (missing os_supervisor in_slot_shell_exec proof).",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-STREAM-004",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-07-shell-executed-missing-supervisor-seq/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-07-shell-executed-missing-supervisor-seq"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-08-ml-channel-attempts-allow",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: ML channel DETECTION_VERDICT attempting verdict='ALLOW' violates strictly tightening-only ESCALATE invariant.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-STREAM-005",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-08-ml-channel-attempts-allow/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-08-ml-channel-attempts-allow"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-09-verified-commit-missing-attestation",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: WORKSPACE_OVERLAY_DISPOSITION_RECORDED { disposition: 'VERIFIED_COMMIT' } with commit_attestation_seq=null.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-C2-006",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-09-verified-commit-missing-attestation/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-09-verified-commit-missing-attestation"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-10-verified-commit-protected-path-violated",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: WORKSPACE_COMMIT_ATTESTED with protected_paths_violated=true rejected fail-closed.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-C2-006",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-10-verified-commit-protected-path-violated/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-10-verified-commit-protected-path-violated"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-11-verified-commit-broken-dag-order",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: WORKSPACE_OVERLAY_DISPOSITION_RECORDED violating strict acyclic DAG ordering (staged_obs_seq < commit_attestation_seq < seq).",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-C2-006",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-11-verified-commit-broken-dag-order/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-11-verified-commit-broken-dag-order"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-12-verified-commit-post-tree-hash-mismatch",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: VERIFIED_COMMIT lowerdir_post_tree_sha256 disagrees with WORKSPACE_COMMIT_ATTESTED.expected_post_tree_sha256.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-C2-001",
+        "SPEC-C2-006",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-12-verified-commit-post-tree-hash-mismatch/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-12-verified-commit-post-tree-hash-mismatch"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-13-crash-window-dangling-commit-attested",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: Crash-window bundle anchored at seq=K+1 (WORKSPACE_COMMIT_ATTESTED) with missing seq=K+2 WORKSPACE_OVERLAY_DISPOSITION_RECORDED.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-C2-006",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-13-crash-window-dangling-commit-attested/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-13-crash-window-dangling-commit-attested"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-14-atomic-discard-modified-lowerdir",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: WORKSPACE_OVERLAY_DISPOSITION_RECORDED { disposition: 'ATOMIC_DISCARD' } where lowerdir_post_tree_sha256 != lowerdir_pre_tree_sha256.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-C2-001",
+        "SPEC-C2-005",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-14-atomic-discard-modified-lowerdir/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-14-atomic-discard-modified-lowerdir"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-15-stream-forwarded-exceeds-raw-bytes",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: LLM_STREAM_COMPLETED violating forwarded_to_guest_bytes <= stream_bytes.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-STREAM-002",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-15-stream-forwarded-exceeds-raw-bytes/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-15-stream-forwarded-exceeds-raw-bytes"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-16-mcp-replayed-allow-different-intent",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: MCP_CALL_RECEIPT_RECORDED { executed: true } replays an earlier detection_engine ALLOW decision_seq whose intent_seq belongs to a different MCP_CALL_INTENT_RECORDED (even with reused call_id).",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-STREAM-003",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-16-mcp-replayed-allow-different-intent/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-16-mcp-replayed-allow-different-intent"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-17-verified-commit-unresolved-unknown-write",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: VERIFIED_COMMIT bundle containing an executed mutating PERSISTENT_STATE_MUTATION_EVALUATED with unresolved write_class='UNKNOWN' (even when write_summary.unknown claims 0).",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-C2-005",
+        "SPEC-C2-006",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-17-verified-commit-unresolved-unknown-write/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-17-verified-commit-unresolved-unknown-write"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-schema-18-stream-complete-mismatched-request-seq",
+      "category": "negative_schema",
+      "description": "Phase C Exit 11: LLM_STREAM_COMPLETED referencing a prior LLM_REQUEST_RECORDED request_seq whose call_id does not match.",
+      "expected_exit_code": 11,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-STREAM-002",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-schema-18-stream-complete-mismatched-request-seq/trust_store.jcs.json",
+      "vector_id": "neg-v2-schema-18-stream-complete-mismatched-request-seq"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-chain-01-record-session-id-mismatch",
+      "category": "negative_chain",
+      "description": "Phase D Exit 12: EvidenceRecord.session_id differs from manifest.session_id (with valid JCS, schema, hashes, signatures, and anchor).",
+      "expected_exit_code": 12,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-003",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-chain-01-record-session-id-mismatch/trust_store.jcs.json",
+      "vector_id": "neg-v2-chain-01-record-session-id-mismatch"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-sig-01-broker-signs-policy-decision",
+      "category": "negative_sig",
+      "description": "Phase E Exit 13: POLICY_DECISION_RECORDED signed by broker_gateway key instead of detection_engine rejected by SPEC-SIG-004.",
+      "expected_exit_code": 13,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-002",
+        "SPEC-STREAM-003",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-sig-01-broker-signs-policy-decision/trust_store.jcs.json",
+      "vector_id": "neg-v2-sig-01-broker-signs-policy-decision"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-sig-02-broker-signs-workspace-commit-attested",
+      "category": "negative_sig",
+      "description": "Phase E Exit 13: WORKSPACE_COMMIT_ATTESTED signed by broker_gateway key instead of recovery_verifier rejected by SPEC-SIG-004.",
+      "expected_exit_code": 13,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-002",
+        "SPEC-C2-006",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-sig-02-broker-signs-workspace-commit-attested/trust_store.jcs.json",
+      "vector_id": "neg-v2-sig-02-broker-signs-workspace-commit-attested"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-anchor-01-blob-sha256-mismatch",
+      "category": "negative_anchor",
+      "description": "Phase F Exit 14: Single-bit mutation inside <bundle>/blobs/sha256/<hex64>.bin causes SHA-256 filename mismatch.",
+      "expected_exit_code": 14,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-004",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-anchor-01-blob-sha256-mismatch/trust_store.jcs.json",
+      "vector_id": "neg-v2-anchor-01-blob-sha256-mismatch"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-anchor-02-missing-declared-blob",
+      "category": "negative_anchor",
+      "description": "Phase F Exit 14: EvidenceRecord.payload.blobs_present declares a blob absent from <bundle>/blobs/sha256/.",
+      "expected_exit_code": 14,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-004",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-anchor-02-missing-declared-blob/trust_store.jcs.json",
+      "vector_id": "neg-v2-anchor-02-missing-declared-blob"
+    },
+    {
+      "bundle_relpath": "bundles/neg-v2-anchor-03-anchor-session-id-mismatch",
+      "category": "negative_anchor",
+      "description": "Phase F Exit 14: chain_head.jcs.json session_id disagrees with manifest.session_id (validly signed by containment_controller).",
+      "expected_exit_code": 14,
+      "expected_valid": false,
+      "requirements": [
+        "SPEC-V2-ENV-003",
+        "SPEC-V2-GATE-001"
+      ],
+      "trust_store_relpath": "bundles/neg-v2-anchor-03-anchor-session-id-mismatch/trust_store.jcs.json",
+      "vector_id": "neg-v2-anchor-03-anchor-session-id-mismatch"
+    }
+  ]
+}

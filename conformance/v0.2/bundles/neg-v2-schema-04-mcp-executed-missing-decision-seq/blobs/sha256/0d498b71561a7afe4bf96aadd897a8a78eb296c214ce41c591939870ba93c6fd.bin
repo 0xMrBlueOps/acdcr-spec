@@ -1,0 +1,4 @@
+data: {"choices":[{"delta":{"tool_calls":[{"name":"mcp.read_ticket"}]}}]}
+
+data: [DONE]
+
